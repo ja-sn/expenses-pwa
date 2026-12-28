@@ -6,9 +6,9 @@
   <!-- Full-screen iOS PWA Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Expenses" />
+  <meta name="apple-mobile-web-app-title" content="Expense Tracker" />
   <meta name="theme-color" content="#000000" />
-  <title>Expenses</title>
+  <title>Expense Tracker</title>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -171,7 +171,7 @@
     .remaining-pill {
       flex: 0 0 auto;
       white-space: nowrap;
-      font-size: 0.775rem;
+      font-size: 0.9rem;
     }
     .half-actions {
       display: flex;
@@ -455,18 +455,18 @@
         </div>
       </header>
 
-      <div class="ios-card p-4 border border-neutral-800/80 space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Rolling Savings</span>
-          <span id="forecastYearEndLabel" class="text-sm font-semibold text-iosGreen tabular-nums">End: $0</span>
+      <div class="ios-card flex justify-between gap-4 p-4 pr-5 border border-neutral-800/80">
+        <div class="flex flex-col justify-start items-start">
+          <label class="block text-xs text-neutral-400 mb-1">EOY Savings</label>
+          <span id="forecastYearEndLabel" class="text-xl font-medium text-white leading-snug tabular-nums">$0</span>
         </div>
-        <div class="grid grid-cols-2 gap-3 text-sm">
-          <div>
-            <label class="block text-xs text-neutral-400 mb-1">Starting Savings ($)</label>
+        <div class="flex text-sm space-x-2">
+          <div class="w-28">
+            <label class="block text-xs text-neutral-400 mb-1 pl-1">Start ($)</label>
             <input id="forecastStartInput" type="number" step="100" placeholder="0" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2 text-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
           </div>
-          <div>
-            <label class="block text-xs text-neutral-400 mb-1">Monthly Contribution ($)</label>
+          <div class="w-28">
+            <label class="block text-xs text-neutral-400 mb-1 pl-1">Monthly Add ($)</label>
             <input id="forecastDefaultDeltaInput" type="number" step="50" placeholder="0" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2 text-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
           </div>
         </div>
@@ -479,7 +479,7 @@
 
       <div class="ios-card border border-neutral-800/80 overflow-hidden">
         <div class="px-4 py-3 border-b border-[#2C2C2E] flex items-center justify-between">
-          <span id="forecastYearHeader" class="text-xs font-semibold uppercase tracking-wider text-neutral-400">2027</span>
+          <span id="forecastYearHeader" class="text-sm font-semibold uppercase tracking-wider text-neutral-400">2027</span>
           <span class="text-xs text-neutral-500">Tap a month to adjust</span>
         </div>
         <div id="forecastList" class="divide-y divide-[#2C2C2E]"></div>
@@ -1272,7 +1272,7 @@
               class="expense-row-label group"
               title="Tap to edit ${escapeHtml(b.name)}"
             >
-              <div class="text-[15px] flex items-center gap-1.5 min-w-0 ${b.paid ? 'line-through text-neutral-500' : 'text-white group-hover:text-iosBlue transition'}">
+              <div class="text-md min-w-0 ${b.paid ? 'line-through text-neutral-500' : 'text-white group-hover:text-iosBlue transition'}">
                 ${b.emoji ? `<span class="flex-shrink-0">${escapeHtml(b.emoji)}</span>` : ''}
                 ${b.due ? `<span class="text-neutral-400 font-medium tabular-nums flex-shrink-0">${escapeHtml(b.due)}</span><span class="text-neutral-600 flex-shrink-0">|</span>` : ''}
                 <span class="truncate">${escapeHtml(b.name)}</span>
@@ -1342,8 +1342,8 @@
         const lastRow = rows[rows.length - 1];
         const endBal = lastRow ? lastRow.endingBalance : state.forecastStartBalance;
         const endEl = document.getElementById('forecastYearEndLabel');
-        endEl.textContent = `EOY: ${endBal >= 0 ? '$' : '-$'}${fmt(Math.abs(Math.round(endBal)))}`;
-        endEl.className = endBal >= 0 ? 'text-md font-semibold text-white tabular-nums' : 'text-md font-semibold text-iosRed tabular-nums';
+        endEl.textContent = `${endBal >= 0 ? '$' : '-$'}${fmt(Math.abs(Math.round(endBal)))}`;
+        endEl.className = endBal >= 0 ? 'text-xl font-semibold text-white mt-1 tabular-nums' : 'text-xl font-semibold text-iosRed mt-1 tabular-nums';
 
         const container = document.getElementById('forecastList');
         container.innerHTML = rows.map(r => {
@@ -1362,12 +1362,12 @@
             >
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2">
-                  <span class="font-semibold text-[15px] text-white w-10">${escapeHtml(r.month)}</span>
+                  <span class="font-semibold text-[15px] text-white w-8">${escapeHtml(r.month)}</span>
                   <span class="text-[15px] font-bold tabular-nums ${r.endingBalance >= 0 ? 'text-white' : 'text-iosRed'}">$${fmt(Math.round(r.endingBalance))}</span>
                   <span class="text-xs text-neutral-500 tabular-nums">(${netDelta >= 0 ? '+' : '-'}$${fmt(Math.abs(Math.round(netDelta)))})</span>
                 </div>
                 ${r.note ? `<div class="text-xs text-neutral-400 mt-0.5 truncate">${escapeHtml(r.note)}</div>` : ''}
-                ${adjChips ? `<div class="flex flex-wrap gap-1 mt-1">${adjChips}</div>` : ''}
+                ${adjChips ? `<div class="flex flex-wrap gap-1 mt-1.5">${adjChips}</div>` : ''}
               </div>
               <span class="text-neutral-600 text-base">&rsaquo;</span>
             </button>
