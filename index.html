@@ -641,10 +641,17 @@
         <div id="historyList" class="space-y-2"></div>
       </div>
 
-      <div class="ios-card p-4 border border-neutral-800/80 space-y-3">
+      <div class="ios-card p-4 border border-neutral-800/80 space-y-4">
         <div>
           <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Local Backup (iCloud Drive / Files)</div>
           <p class="text-xs text-neutral-500 mt-0.5">Export a JSON backup or restore one on another device.</p>
+        </div>
+        <div id="importConfirmBar" class="hidden bg-neutral-900 border border-iosOrange/50 rounded-xl p-3 space-y-2 text-sm">
+          <div id="importConfirmText" class="text-neutral-200">Overwrite current data with backup?</div>
+          <div class="flex items-center justify-end gap-2">
+            <button id="cancelImportBtn" type="button" class="text-neutral-400 hover:text-white px-2.5 py-1">Cancel</button>
+            <button id="confirmImportBtn" type="button" class="bg-iosOrange text-black font-semibold px-3 py-1 rounded-lg">Restore</button>
+          </div>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <button
@@ -661,13 +668,6 @@
             Import .json
           </label>
           <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden" />
-        </div>
-        <div id="importConfirmBar" class="hidden bg-neutral-900 border border-iosOrange/50 rounded-xl p-3 space-y-2 text-sm">
-          <div id="importConfirmText" class="text-neutral-200">Overwrite current data with backup?</div>
-          <div class="flex items-center justify-end gap-2">
-            <button id="cancelImportBtn" type="button" class="text-neutral-400 hover:text-white px-2.5 py-1">Cancel</button>
-            <button id="confirmImportBtn" type="button" class="bg-iosOrange text-black font-semibold px-3 py-1 rounded-lg">Restore</button>
-          </div>
         </div>
       </div>
     </section>
