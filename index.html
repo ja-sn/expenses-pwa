@@ -75,10 +75,10 @@
     }
     .ios-checkbox.checked::after {
       content: '';
-      width: 6px;
-      height: 12px;
+      width: 4px;
+      height: 10px;
       border: solid #ffffff;
-      border-width: 0 2.1px 2.1px 0;
+      border-width: 0 2px 2px 0;
       transform: rotate(45deg);
       margin-bottom: 2px;
     }
@@ -142,7 +142,7 @@
     .half-header {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
       width: 100%;
       box-sizing: border-box;
       padding: 14px 16px 16px;
@@ -151,13 +151,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 14px;
       width: 100%;
     }
     .half-title-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
       min-width: 0;
       flex: 1 1 auto;
     }
@@ -171,7 +171,7 @@
     .remaining-pill {
       flex: 0 0 auto;
       white-space: nowrap;
-      font-size: 0.77rem;
+      font-size: 0.775rem;
     }
     .half-actions {
       display: flex;
@@ -189,7 +189,7 @@
       grid-template-columns: 28px minmax(0, 1fr) auto;
       align-items: center;
       gap: 6px;
-      padding: 11px 16px;
+      padding: 12px 8px 12px 16px;
       width: 100%;
       box-sizing: border-box;
     }
@@ -264,7 +264,129 @@
           </div>
         </div>
 
-        <!-- Editable Bi-Monthly Paycheck Bar (Expenses ONLY) -->
+      <!-- Subtle New-Month Rollover Reminder Banner -->
+      <div id="newMonthBanner" class="hidden ios-card p-4 border border-iosBlue/40 bg-iosBlue/10 flex items-center justify-between gap-3">
+        <div class="min-w-0 flex-1">
+          <div id="newMonthBannerTitle" class="text-[15px] font-semibold text-white">New month — close out last month?</div>
+          <p class="text-xs text-neutral-300 mt-0.5">Archive last month's totals and start fresh.</p>
+        </div>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button
+            id="bannerCloseOutBtn"
+            type="button"
+            class="bg-iosBlue hover:bg-blue-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition whitespace-nowrap"
+          >
+            Close Out
+          </button>
+          <button
+            id="dismissNewMonthBannerBtn"
+            type="button"
+            aria-label="Dismiss reminder"
+            class="p-2 text-neutral-400 hover:text-white rounded-xl transition"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- FIRST HALF -->
+      <div id="firstHalfCard" class="ios-card border border-neutral-800/80 overflow-hidden">
+        <div class="half-header">
+          <div class="half-header-top">
+            <button
+              id="toggleFirstHalfBtn"
+              type="button"
+              class="half-title-group flex items-end text-left hover:opacity-90 transition"
+            >
+              <span class="half-label">First Half</span>
+              <div id="firstHalfSummary" class="text-[13px] font-medium tabular-nums"></div>
+            </button>
+            <div class="half-actions">
+              <button
+                type="button"
+                id="firstHalfChevronBtn"
+                class="p-1.5 text-neutral-400 hover:text-white transition"
+                aria-label="Collapse First Half"
+              >
+                <svg id="firstHalfChevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between items-center px-0.5">
+              <span id="firstHalfRemainingBadge" class="remaining-pill pt-0.5 text-[13px] font-medium tabular-nums">$0 left</span>
+              <button
+                type="button"
+                id="reorderFirstHalfBtn"
+                data-action="toggle-reorder"
+                data-half="1"
+                class="text-xs text-neutral-500 hover:text-white bg-neutral-900 border border-neutral-800 px-2.5 py-1.5 rounded-lg transition"
+                title="Toggle manual reorder mode"
+              >
+                Reorder
+              </button>
+            </div>
+            <div class="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden mt-3">
+              <div id="firstHalfProgress" class="bg-iosBlue h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+        <div id="firstHalfList" class="divide-y divide-white/5 border-t border-[#2C2C2E]"></div>
+      </div>
+
+      <!-- SECOND HALF -->
+      <div id="secondHalfCard" class="ios-card border border-neutral-800/80 overflow-hidden">
+        <div class="half-header">
+          <div class="half-header-top">
+            <button
+              id="toggleSecondHalfBtn"
+              type="button"
+              class="half-title-group flex items-end text-left hover:opacity-90 transition"
+            >
+              <span class="half-label">Second Half</span>
+              <div id="secondHalfSummary" class="text-[13px] font-medium tabular-nums"></div>
+            </button>
+            <div class="half-actions">
+              <button
+                type="button"
+                id="secondHalfChevronBtn"
+                class="p-1.5 text-neutral-400 hover:text-white transition"
+                aria-label="Collapse Second Half"
+              >
+                <svg id="secondHalfChevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between items-center px-0.5">
+              <span id="secondHalfRemainingBadge" class="remaining-pill pt-0.5 text-[13px] font-medium tabular-nums">$0 left</span>
+              <button
+                type="button"
+                id="reorderSecondHalfBtn"
+                data-action="toggle-reorder"
+                data-half="2"
+                class="text-xs font-medium text-neutral-400 hover:text-white bg-neutral-900 border border-neutral-800 px-2.5 py-1.5 rounded-lg transition"
+                title="Toggle manual reorder mode"
+              >
+                Reorder
+              </button>
+            </div>
+            <div class="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden mt-3">
+              <div id="secondHalfProgress" class="bg-iosBlue h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+        <div id="secondHalfList" class="divide-y divide-white/5 border-t border-[#2C2C2E]"></div>
+      </div>
+
+      <!-- Editable Bi-Monthly Paycheck Bar (Expenses ONLY) -->
         <div class="ios-card pl-4 pr-3.5 py-3 flex items-center justify-between gap-3 border border-neutral-800/80">
           <span class="text-md text-white whitespace-nowrap">Paycheck</span>
           <div class="grid grid-cols-2 gap-3 flex-shrink-0">
@@ -296,34 +418,6 @@
         </div>
       </header>
 
-      <!-- Subtle New-Month Rollover Reminder Banner -->
-      <div id="newMonthBanner" class="hidden ios-card p-4 border border-iosBlue/40 bg-iosBlue/10 flex items-center justify-between gap-3">
-        <div class="min-w-0 flex-1">
-          <div id="newMonthBannerTitle" class="text-[15px] font-semibold text-white">New month — close out last month?</div>
-          <p class="text-xs text-neutral-300 mt-0.5">Archive last month's totals and start fresh.</p>
-        </div>
-        <div class="flex items-center gap-1.5 flex-shrink-0">
-          <button
-            id="bannerCloseOutBtn"
-            type="button"
-            class="bg-iosBlue hover:bg-blue-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition whitespace-nowrap"
-          >
-            Close Out
-          </button>
-          <button
-            id="dismissNewMonthBannerBtn"
-            type="button"
-            aria-label="Dismiss reminder"
-            class="p-2 text-neutral-400 hover:text-white rounded-xl transition"
-          >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-      </div>
-
       <!-- First-Run Empty State -->
       <div id="cashflowEmptyState" class="hidden ios-card p-6 border border-neutral-800/80 text-center space-y-3.5">
         <div class="text-3xl">✨</div>
@@ -341,100 +435,6 @@
         >
           + Add First Expense
         </button>
-      </div>
-
-      <!-- FIRST HALF -->
-      <div id="firstHalfCard" class="ios-card border border-neutral-800/80 overflow-hidden">
-        <div class="half-header">
-          <div class="half-header-top">
-            <button
-              id="toggleFirstHalfBtn"
-              type="button"
-              class="half-title-group text-left hover:opacity-90 transition"
-            >
-              <span class="half-label">First Half</span>
-            </button>
-            <div class="half-actions">
-              <button
-                type="button"
-                id="reorderFirstHalfBtn"
-                data-action="toggle-reorder"
-                data-half="1"
-                class="text-xs font-medium text-neutral-300 hover:text-white bg-neutral-900 border border-neutral-800 px-2.5 py-1.5 rounded-lg transition"
-                title="Toggle manual reorder mode"
-              >
-                Reorder
-              </button>
-              <button
-                type="button"
-                id="firstHalfChevronBtn"
-                class="p-1.5 text-neutral-400 hover:text-white transition"
-                aria-label="Collapse First Half"
-              >
-                <svg id="firstHalfChevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
-                </svg>
-              </button>
-            </div>
-          </div>
-          <div>
-            <div class="flex justify-between px-0.5">
-              <span id="firstHalfRemainingBadge" class="remaining-pill text-[13px] font-medium tabular-nums">$0 left</span>
-              <div id="firstHalfSummary" class="text-[13px] font-medium tabular-nums"></div>
-            </div>
-            <div class="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden mt-2">
-              <div id="firstHalfProgress" class="bg-iosBlue h-full rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-        </div>
-        <div id="firstHalfList" class="divide-y divide-gray-800 border-t border-[#2C2C2E]"></div>
-      </div>
-
-      <!-- SECOND HALF -->
-      <div id="secondHalfCard" class="ios-card border border-neutral-800/80 overflow-hidden">
-        <div class="half-header">
-          <div class="half-header-top">
-            <button
-              id="toggleSecondHalfBtn"
-              type="button"
-              class="half-title-group text-left hover:opacity-90 transition"
-            >
-              <span class="half-label">Second Half</span>
-            </button>
-            <div class="half-actions">
-              <button
-                type="button"
-                id="reorderSecondHalfBtn"
-                data-action="toggle-reorder"
-                data-half="2"
-                class="text-xs font-medium text-neutral-300 hover:text-white bg-neutral-900 border border-neutral-800 px-2.5 py-1.5 rounded-lg transition"
-                title="Toggle manual reorder mode"
-              >
-                Reorder
-              </button>
-              <button
-                type="button"
-                id="secondHalfChevronBtn"
-                class="p-1.5 text-neutral-400 hover:text-white transition"
-                aria-label="Collapse Second Half"
-              >
-                <svg id="secondHalfChevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
-                </svg>
-              </button>
-            </div>
-          </div>
-          <div>
-            <div class="flex justify-between px-0.5">
-              <span id="secondHalfRemainingBadge" class="remaining-pill text-[13px] font-medium tabular-nums">$0 left</span>
-              <div id="secondHalfSummary" class="text-[13px] font-medium tabular-nums"></div>
-            </div>
-            <div class="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden mt-2">
-              <div id="secondHalfProgress" class="bg-iosBlue h-full rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-        </div>
-        <div id="secondHalfList" class="divide-y divide-gray-800 border-t border-[#2C2C2E]"></div>
       </div>
 
       <p class="flex justify-center items-center text-xs text-neutral-500 text-center pb-1">
@@ -726,10 +726,6 @@
         <label class="flex items-center gap-2 text-[15px] text-neutral-300 pl-1 pt-1 pb-3 cursor-pointer">
           <input id="expCC" type="checkbox" class="w-4 h-4 accent-iosBlue rounded" />
           <span class="inline-flex items-center gap-2">
-            <svg class="w-5 h-5 text-iosOrange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
-              <line x1="2" y1="10" x2="22" y2="10"></line>
-            </svg>
             <span>Paid with Credit Card</span>
           </span>
         </label>
@@ -832,10 +828,6 @@
         <label class="flex items-center gap-2 text-[15px] text-neutral-300 pl-1 pt-1 pb-3 cursor-pointer">
           <input id="editExpCC" type="checkbox" class="w-4 h-4 accent-iosBlue rounded" />
           <span class="inline-flex items-center gap-2">
-            <svg class="w-5 h-5 text-iosOrange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
-              <line x1="2" y1="10" x2="22" y2="10"></line>
-            </svg>
             <span>Paid with Credit Card</span>
           </span>
         </label>
@@ -1199,7 +1191,7 @@
 
         document.getElementById('paycheck1Input').value = cf.pay1 || '';
         document.getElementById('paycheck2Input').value = cf.pay2 || '';
-        document.getElementById('headerBillsTotal').textContent = '-$' + fmt(Math.round(cf.monthlyBills));
+        document.getElementById('headerBillsTotal').textContent = '$' + fmt(Math.round(cf.monthlyBills));
         const leftEl = document.getElementById('headerLeftTotal');
         leftEl.textContent = (cf.monthlyLeft >= 0 ? '+$' : '-$') + fmt(Math.abs(Math.round(cf.monthlyLeft)));
         leftEl.className = cf.monthlyLeft >= 0 ? 'text-iosGreen' : 'text-iosRed';
@@ -1254,8 +1246,8 @@
         if (reorderBtn) {
           reorderBtn.textContent = isReordering ? 'Done' : 'Reorder';
           reorderBtn.className = isReordering
-            ? 'text-xs font-semibold text-white bg-iosBlue border border-iosBlue w-18 px-4 py-1.5 rounded-lg transition'
-            : 'text-xs font-semibold text-neutral-300 hover:text-white bg-transparent border border-transparent w-18 px-2 py-1.5 rounded-lg transition';
+            ? 'text-xs font-semibold text-white bg-iosBlue border border-iosBlue w-18 px-4 py-1.5 rounded-md transition'
+            : 'text-xs font-medium text-neutral-400 hover:text-neutral-300 bg-transparent hover:bg-neutral-800 border border-neutral-700 w-18 px-2 py-1.5 rounded-md transition';
         }
 
         if (!items.length) {
@@ -1315,14 +1307,14 @@
                   value="${b.amount}"
                   data-action="edit-bill-amount"
                   data-id="${b.id}"
-                  class="w-[4.2rem] bg-neutral-800 hover:bg-neutral-600 focus:bg-neutral-800 text-left text-[15px] font-medium rounded px-1 py-1 tabular-nums focus:outline-none focus:ring-1 focus:ring-iosBlue ${b.paid ? 'text-neutral-500' : 'text-white'}"
+                  class="w-[4.2rem] bg-neutral-800/75 hover:bg-neutral-700 focus:bg-neutral-800 text-left text-[15px] font-medium rounded px-1 py-1 tabular-nums focus:outline-none focus:ring-1 focus:ring-iosBlue ${b.paid ? 'text-neutral-500' : 'text-white'}"
                   aria-label="Amount for ${escapeHtml(b.name)}"
                 />
                 <button
                   type="button"
                   data-action="toggle-cc"
                   data-id="${b.id}"
-                  class="p-2 rounded-lg transition ${b.cc ? 'text-white opacity-75' : 'text-neutral-500 hover:text-neutral-300'}"
+                  class="p-2 rounded-lg transition ${b.cc ? 'text-white opacity-75' : 'text-neutral-600 hover:text-neutral-400'}"
                   title="Toggle credit card"
                   aria-label="Toggle credit card for ${escapeHtml(b.name)}"
                 >
