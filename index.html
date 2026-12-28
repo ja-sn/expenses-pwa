@@ -162,7 +162,7 @@
       flex: 1 1 auto;
     }
     .half-title-group .half-label {
-      font-size: 1.08rem;
+      font-size: 1.2rem;
       font-weight: 600;
       line-height: 1.2;
       white-space: nowrap;
@@ -171,7 +171,7 @@
     .remaining-pill {
       flex: 0 0 auto;
       white-space: nowrap;
-      font-size: 0.9rem;
+      font-size: 1rem;
     }
     .half-actions {
       display: flex;
@@ -223,9 +223,63 @@
     .reorder-btn:disabled {
       opacity: 0.25;
     }
+    #landscapeGuard {
+      display: none;
+    }
+    @keyframes titleFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .title-fade-in {
+      animation: titleFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes buttonFadeIn {
+      0% {
+        opacity: 0;
+        transform: scale(.9);
+      }
+      20% {
+        opacity: 0;
+        transform: scale(.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    .button-fade-in {
+      animation: buttonFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .title-fade-in {
+        animation: none;
+      }
+      .button-fade-in {
+        animation: none;
+      }
+    }
+    @media (orientation: landscape) and (max-height: 520px) {
+      #landscapeGuard {
+        display: flex;
+      }
+    }
   </style>
 </head>
 <body class="bg-black text-white min-h-screen antialiased">
+
+  <!-- Portrait Only Message -->
+  <div id="landscapeGuard" class="fixed inset-0 z-[100] bg-black text-white items-center justify-center p-6 text-center">
+    <div class="max-w-xs space-y-2">
+      <div class="text-lg font-semibold">Portrait view only</div>
+      <p class="text-sm text-neutral-400">Rotate your iPhone upright to use Expenses.</p>
+    </div>
+  </div>
 
   <!-- Non-blocking Toast Banner -->
   <div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[90] bg-neutral-800/95 backdrop-blur text-white text-sm font-medium px-4 py-2.5 rounded-full shadow-lg border border-neutral-700 flex items-center gap-2 pointer-events-none">
@@ -248,7 +302,8 @@
       <header class="space-y-5">
         <div class="page-header">
           <div>
-            <h1 class="page-title font-bold tracking-tight flex items-start gap-2">
+            <h1 class="page-title title-fade-in font-bold tracking-tight flex items-start gap-2">
+              <span class="text-2xl pt-0.5">💸</span>
               <span>Expenses</span>
             </h1>
             <p class="text-sm text-neutral-500 mt-0.5">My income's outcome</p>
@@ -299,10 +354,10 @@
             <button
               id="toggleFirstHalfBtn"
               type="button"
-              class="half-title-group flex items-end text-left hover:opacity-90 transition"
+              class="half-title-group flex items-end text-left pb-1 hover:opacity-90 transition"
             >
               <span class="half-label">First Half</span>
-              <div id="firstHalfSummary" class="text-[13px] font-medium tabular-nums"></div>
+              <div id="firstHalfSummary" class="text-sm font-medium tabular-nums"></div>
             </button>
             <div class="half-actions">
               <button
@@ -332,7 +387,7 @@
               </button>
             </div>
             <div class="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden mt-3">
-              <div id="firstHalfProgress" class="bg-iosBlue h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+              <div id="firstHalfProgress" class="bg-iosGreen h-full rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
           </div>
         </div>
@@ -379,7 +434,7 @@
               </button>
             </div>
             <div class="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden mt-3">
-              <div id="secondHalfProgress" class="bg-iosBlue h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+              <div id="secondHalfProgress" class="bg-iosGreen h-full rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
           </div>
         </div>
@@ -438,7 +493,7 @@
       </div>
 
       <p class="flex justify-center items-center text-xs text-neutral-500 text-center pb-1">
-        Tap expense name to edit &bull; <span class="pt-0.5 px-1"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="#f3f3f3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"></rect><line x1="2" y1="10" x2="22" y2="10" stroke="#000000" stroke-width="2"></line></svg></span> equals credit card
+        Tap expense name to edit &bull; <span class="pt-0.5 px-1"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="#f3f3f3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"></rect><line x1="2" y1="10" x2="22" y2="10" stroke="#000000" stroke-width="2"></line></svg></span> equals on credit card
       </p>
     </section>
 
@@ -448,7 +503,8 @@
     <section id="view-forecast" class="hidden space-y-5 pb-2">
       <header class="page-header">
         <div>
-          <h1 class="page-title font-bold tracking-tight flex items-center gap-2">
+          <h1 class="page-title title-fade-in font-bold tracking-tight flex items-center gap-2">
+            <span class="text-2xl">🗓️</span>
             <span>Forecast</span>
           </h1>
           <p class="text-sm text-neutral-500 mt-0.5">Rolling 12-month savings projection</p>
@@ -492,7 +548,8 @@
     <section id="view-debt" class="hidden space-y-5">
       <header class="page-header">
         <div>
-          <h1 class="page-title font-bold tracking-tight flex items-center gap-2">
+          <h1 class="page-title title-fade-in font-bold tracking-tight flex items-center gap-2">
+            <span class="text-2xl mt-0.5">🪨</span>
             <span>Debt</span>
           </h1>
           <p class="text-sm text-neutral-500 mt-0.5">Installment loans</p>
@@ -500,7 +557,7 @@
         <button
           id="addDebtHeaderBtn"
           type="button"
-          class="summary-pill bg-iosBlue hover:bg-blue-500 text-white text-sm font-semibold px-3.5 py-2 rounded-full transition"
+          class="summary-pill button-fade-in bg-iosBlue hover:bg-blue-500 text-white text-sm font-semibold px-3.5 py-2 rounded-full transition"
         >
           + Add Debt
         </button>
@@ -509,7 +566,7 @@
       <div id="debtSummaryCard" class="hidden ios-card p-4 border border-neutral-800/80 grid grid-cols-2 gap-3">
         <div>
           <div class="text-xs uppercase tracking-wider text-neutral-400 font-semibold">Total Balance</div>
-          <div id="debtTotalBalance" class="text-xl font-bold text-white tabular-nums mt-0.5">$0</div>
+          <div id="debtTotalBalance" class="text-xl font-semibold text-white tabular-nums mt-0.5">$0</div>
         </div>
         <div class="text-right">
           <div class="text-xs uppercase tracking-wider text-neutral-400 font-semibold">Monthly Payments</div>
@@ -526,7 +583,8 @@
     <section id="view-history" class="hidden space-y-4">
       <header class="page-header">
         <div>
-          <h1 class="page-title font-bold tracking-tight flex items-center gap-2">
+          <h1 class="page-title title-fade-in font-bold tracking-tight flex items-center gap-2">
+            <span class="text-2xl mt-0.5">🧾</span>
             <span>History</span>
           </h1>
           <p class="text-sm text-neutral-500 mt-0.5">Past months, etc</p>
@@ -534,7 +592,7 @@
         <button
           id="openCloseMonthBtn"
           type="button"
-          class="summary-pill bg-iosBlue hover:bg-blue-500 text-white text-sm font-semibold px-3.5 py-2 rounded-full transition"
+          class="summary-pill button-fade-in bg-iosBlue hover:bg-blue-500 text-white text-sm font-semibold px-3.5 py-2 rounded-full transition"
         >
           Save Snapshot
         </button>
@@ -1229,10 +1287,10 @@
         const leftColor = left >= 0 ? 'text-iosGreen' : 'text-iosRed';
         summaryEl.innerHTML = `<span class="text-white/75">-$${fmt(Math.round(total))}</span> <span class="text-neutral-500">/</span> <span class="${leftColor}">${leftFormatted}</span>`;
 
-        badgeEl.textContent = total === 0 ? 'No bills' : (unpaid <= 0 ? 'All paid' : `$${fmt(Math.round(unpaid))} left`);
+        badgeEl.textContent = total === 0 ? 'No bills' : (unpaid <= 0 ? '✔︎ All paid' : `$${fmt(Math.round(unpaid))} left`);
         badgeEl.className = total > 0 && unpaid <= 0
-          ? 'remaining-pill bg-iosGreen/15 text-iosGreen px-2 rounded-full tabular-nums'
-          : 'remaining-pill text-neutral-300 tabular-nums';
+          ? 'remaining-pill bg-iosGreen/15 text-iosGreen px-2 py-0.5 -ml-1.5 mb-px rounded-lg scale-90 tabular-nums'
+          : 'remaining-pill text-neutral-300 mb-0.5 tabular-nums';
 
         barEl.style.width = `${pct}%`;
       }
@@ -1272,7 +1330,7 @@
               class="expense-row-label group"
               title="Tap to edit ${escapeHtml(b.name)}"
             >
-              <div class="text-md min-w-0 ${b.paid ? 'line-through text-neutral-500' : 'text-white group-hover:text-iosBlue transition'}">
+              <div class="text-md min-w-0 space-x-1 ${b.paid ? 'line-through text-neutral-500' : 'text-white group-hover:text-iosBlue transition'}">
                 ${b.emoji ? `<span class="flex-shrink-0">${escapeHtml(b.emoji)}</span>` : ''}
                 ${b.due ? `<span class="text-neutral-400 font-medium tabular-nums flex-shrink-0">${escapeHtml(b.due)}</span><span class="text-neutral-600 flex-shrink-0">|</span>` : ''}
                 <span class="truncate">${escapeHtml(b.name)}</span>
@@ -1366,7 +1424,7 @@
                   <span class="text-[15px] font-bold tabular-nums ${r.endingBalance >= 0 ? 'text-white' : 'text-iosRed'}">$${fmt(Math.round(r.endingBalance))}</span>
                   <span class="text-xs text-neutral-500 tabular-nums">(${netDelta >= 0 ? '+' : '-'}$${fmt(Math.abs(Math.round(netDelta)))})</span>
                 </div>
-                ${r.note ? `<div class="text-xs text-neutral-400 mt-0.5 truncate">${escapeHtml(r.note)}</div>` : ''}
+                ${r.note ? `<div class="text-[13px] text-neutral-400 mt-0.5 truncate">${escapeHtml(r.note)}</div>` : ''}
                 ${adjChips ? `<div class="flex flex-wrap gap-1 mt-1.5">${adjChips}</div>` : ''}
               </div>
               <span class="text-neutral-600 text-base">&rsaquo;</span>
@@ -1413,23 +1471,23 @@
           const proj = calcDebtProjection(d.balance, d.apr, d.monthlyPayment);
           const isConfirmingDelete = pendingDeleteDebtId === d.id;
           return `
-            <div class="ios-card p-4 border border-neutral-800/80 space-y-4">
-              <div class="flex flex-col items-start justify-between gap-3">
-                <div class="min-w-0 w-full flex justify-between gap-4">
+            <div class="ios-card p-4 pb-8 border border-neutral-800/80 space-y-4">
+              <div class="flex flex-col items-start justify-between gap-4 pb-2">
+                <div class="min-w-0 w-full flex justify-between gap-4 p-2 pl-3 rounded-lg bg-white/5">
                   <input
                     type="text"
                     value="${escapeHtml(d.name)}"
                     data-action="edit-debt-name"
                     data-id="${d.id}"
-                    class="bg-transparent hover:bg-neutral-800 focus:bg-neutral-800 font-semibold text-base text-white rounded px-1 -ml-1 focus:outline-none focus:ring-1 focus:ring-iosBlue w-full max-w-[210px]"
+                    class="bg-transparent hover:bg-neutral-800 focus:bg-neutral-800 font-medium text-lg text-white rounded px-1 -ml-1 focus:outline-none focus:ring-1 focus:ring-iosBlue w-full max-w-[210px]"
                     aria-label="Debt name"
                   />
-                  <div class="flex items-center gap-1.5 flex-shrink-0">
-                    <button type="button" data-action="quick-debt-pay" data-id="${d.id}" class="text-xs font-semibold bg-white/10 text-white hover:bg-white/25 px-2.5 py-1.5 rounded-lg transition">
-                      + Pay
-                    </button>
+                  <div class="flex items-center gap-2 flex-shrink-0">
                     <button type="button" data-action="ask-delete-debt" data-id="${d.id}" class="text-xs text-neutral-400 hover:text-iosRed px-1.5 py-1.5 rounded transition">
                       Remove
+                    </button>
+                    <button type="button" data-action="quick-debt-pay" data-id="${d.id}" class="text-xs font-semibold bg-white/10 text-white hover:bg-white/25 px-2.5 py-1.5 rounded-lg transition">
+                      + Pay
                     </button>
                   </div>
                 </div>
@@ -1566,9 +1624,22 @@
             ? 'nav-tab flex items-center justify-center py-2 text-iosBlue transition'
             : 'nav-tab flex items-center justify-center py-2 text-neutral-500 hover:text-neutral-300 transition';
         });
+
         ['cashflow', 'forecast', 'debt', 'history'].forEach(v => {
-          document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tab);
+          const section = document.getElementById(`view-${v}`);
+          const isActive = v === tab;
+          section.classList.toggle('hidden', !isActive);
+
+          if (isActive) {
+            const title = section.querySelector('.page-title');
+            if (title) {
+              title.classList.remove('title-fade-in');
+              void title.offsetWidth; // force reflow so the animation restarts
+              title.classList.add('title-fade-in');
+            }
+          }
         });
+
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
