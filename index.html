@@ -241,7 +241,7 @@
       }
     }
     .title-fade-in {
-      animation: titleFadeIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: titleFadeIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     @keyframes buttonFadeIn {
       0% {
@@ -273,6 +273,9 @@
     }
     .standard-fade-in {
       animation: standardFadeIn 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .fast-fade-in {
+      animation: standardFadeIn .75s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     @media (prefers-reduced-motion: reduce) {
       .title-fade-in {
@@ -315,7 +318,7 @@
     <!-- ========================================== -->
     <!-- TAB 1: EXPENSES (Cash Flow)                -->
     <!-- ========================================== -->
-    <section id="view-cashflow" class="space-y-5">
+    <section id="view-cashflow" class="fast-fade-in space-y-5">
       <!-- Page-Specific Header -->
       <header class="space-y-5">
         <div class="page-header">
@@ -324,7 +327,7 @@
               <span class="text-2xl pt-0.5">💸</span>
               <span>Expenses</span>
             </h1>
-            <p class="standard-fade-in text-sm text-neutral-500 mt-0.5">My income's outcome</p>
+            <p class="text-sm text-neutral-500 mt-0.5">My income's outcome</p>
           </div>
           <!-- BILLS / SAVE Summary Pill (Expenses ONLY) -->
           <div class="summary-pill text-right bg-transparent rounded-xl pr-1 pt-2.5 pb-0.5">
@@ -518,14 +521,14 @@
     <!-- ========================================== -->
     <!-- TAB 2: FORECAST                            -->
     <!-- ========================================== -->
-    <section id="view-forecast" class="hidden space-y-5 pb-2">
+    <section id="view-forecast" class="hidden fast-fade-in space-y-5 pb-2">
       <header class="page-header">
         <div>
           <h1 class="page-title title-fade-in font-bold tracking-tight flex items-center gap-2">
             <span class="text-2xl">🗓️</span>
             <span>Forecast</span>
           </h1>
-          <p class="standard-fade-in text-sm text-neutral-500 mt-0.5">Rolling 12-month savings projection</p>
+          <p class="text-sm text-neutral-500 mt-0.5">Rolling 12-month savings projection</p>
         </div>
       </header>
 
@@ -563,14 +566,14 @@
     <!-- ========================================== -->
     <!-- TAB 3: DEBT (Installment Loans Only)       -->
     <!-- ========================================== -->
-    <section id="view-debt" class="hidden space-y-5">
+    <section id="view-debt" class="hidden fast-fade-in space-y-5">
       <header class="page-header">
         <div>
           <h1 class="page-title title-fade-in font-bold tracking-tight flex items-center gap-2">
             <span class="text-2xl mt-0.5">🪨</span>
             <span>Debt</span>
           </h1>
-          <p class="standard-fade-in text-sm text-neutral-500 mt-0.5">Installment loans</p>
+          <p class="text-sm text-neutral-500 mt-0.5">Installment loans</p>
         </div>
         <button
           id="addDebtHeaderBtn"
@@ -598,14 +601,14 @@
     <!-- ========================================== -->
     <!-- TAB 4: HISTORY & BACKUP                    -->
     <!-- ========================================== -->
-    <section id="view-history" class="hidden space-y-4">
+    <section id="view-history" class="hidden fast-fade-in space-y-4">
       <header class="page-header">
         <div>
           <h1 class="page-title title-fade-in font-bold tracking-tight flex items-center gap-2">
             <span class="text-2xl mt-0.5">🧾</span>
             <span>History</span>
           </h1>
-          <p class="standard-fade-in text-sm text-neutral-500 mt-0.5">Past months, etc</p>
+          <p class="text-sm text-neutral-500 mt-0.5">Past months, etc</p>
         </div>
         <button
           id="openCloseMonthBtn"
