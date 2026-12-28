@@ -268,11 +268,11 @@
         </div>
 
         <!-- Editable Bi-Monthly Paycheck Bar (Expenses ONLY) -->
-        <div class="ios-card px-4 py-3 flex items-center justify-between gap-3 border border-neutral-800/80">
+        <div class="ios-card pl-4 pr-3.5 py-3 flex items-center justify-between gap-3 border border-neutral-800/80">
           <span class="text-md text-white whitespace-nowrap">Paycheck</span>
-          <div class="grid grid-cols-2 gap-2.5 flex-shrink-0">
+          <div class="grid grid-cols-2 gap-3 flex-shrink-0">
             <label class="flex items-center gap-1.5">
-              <span class="flex justify-center items-center w-5 h-5 text-xs text-neutral-400 font-medium rounded-full bg-white/10">1</span>
+              <span class="flex justify-center items-center w-5 h-5 text-xs text-neutral-400 font-medium rounded-full bg-white/5">1</span>
               <span class="text-neutral-400 text-[15px]">$</span>
               <input
                 id="paycheck1Input"
@@ -284,7 +284,7 @@
               />
             </label>
             <label class="flex items-center gap-1.5">
-              <span class="flex justify-center items-center w-5 h-5 text-xs text-neutral-400 font-medium rounded-full bg-white/10">2</span>
+              <span class="flex justify-center items-center w-5 h-5 text-xs text-neutral-400 font-medium rounded-full bg-white/5">2</span>
               <span class="text-neutral-400 text-[15px]">$</span>
               <input
                 id="paycheck2Input"
@@ -437,7 +437,7 @@
       </div>
 
       <p class="flex justify-center items-center text-xs text-neutral-500 text-center pb-1">
-        Tap expense name to edit &bull; <span class="pt-0.5 px-1"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="#ffffff" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"></rect><line x1="2" y1="10" x2="22" y2="10" stroke="#1C1C1E" stroke-width="2"></line></svg></span> equals credit card
+        Tap expense name to edit &bull; <span class="pt-0.5 px-1"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="#c3b6fd" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"></rect><line x1="2" y1="10" x2="22" y2="10" stroke="#000000" stroke-width="2"></line></svg></span> equals credit card
       </p>
     </section>
 
@@ -828,7 +828,7 @@
             <input id="editExpFreq" type="text" placeholder="e.g., bi-monthly" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white focus:outline-none focus:ring-2 focus:ring-iosBlue" />
           </div>
         </div>
-        <label class="flex items-center gap-2 text-[15px] text-neutral-300 pt-1 cursor-pointer">
+        <label class="flex items-center gap-2 text-[15px] text-neutral-300 pl-1 pt-1 pb-3 cursor-pointer">
           <input id="editExpCC" type="checkbox" class="w-4 h-4 accent-iosBlue rounded" />
           <span class="inline-flex items-center gap-2">
             <svg class="w-5 h-5 text-iosOrange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -843,7 +843,7 @@
           Save Changes
         </button>
 
-        <div class="pt-1 border-t border-neutral-800/80">
+        <div class="pt-1">
           <button
             type="button"
             id="askDeleteExpenseBtn"
@@ -1321,7 +1321,7 @@
                   type="button"
                   data-action="toggle-cc"
                   data-id="${b.id}"
-                  class="p-2 rounded-lg transition ${b.cc ? 'text-white' : 'text-neutral-500 hover:text-neutral-300'}"
+                  class="p-2 rounded-lg transition ${b.cc ? 'text-violet-300' : 'text-neutral-500 hover:text-neutral-300'}"
                   title="Toggle credit card"
                   aria-label="Toggle credit card for ${escapeHtml(b.name)}"
                 >
