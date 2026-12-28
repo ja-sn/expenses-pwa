@@ -254,7 +254,7 @@
             <p class="text-sm text-neutral-500">My income's outcome</p>
           </div>
           <!-- BILLS / SAVE Summary Pill (Expenses ONLY) -->
-          <div class="summary-pill text-right bg-transparent rounded-xl pr-1 pt-1.5">
+          <div class="summary-pill text-right bg-transparent rounded-xl pr-1 pt-1.5 pb-0.5">
             <div class="text-[10px] uppercase tracking-wider text-neutral-400 font-medium pb-0.5">Bills / Save</div>
             <div class="text-lg font-semibold tabular-nums leading-snug">
               <span id="headerBillsTotal" class="text-white">$0</span>
@@ -655,7 +655,7 @@
   <!-- ========================================== -->
   <!-- MODAL 1: UNIVERSAL '+' QUICK-ADD SHEET     -->
   <!-- ========================================== -->
-  <div id="quickAddModal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/25 backdrop-blur-sm">
+  <div id="quickAddModal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/25 backdrop-blur">
     <div class="w-full max-w-md bg-iosCard rounded-3xl border-t border-neutral-700 p-5 pb-8 sheet-animate space-y-4 max-h-[90vh] overflow-y-auto">
       <button type="button" aria-label="Close modal" class="sheet-handle w-full flex justify-center pt-2 -mt-2 cursor-pointer">
         <span class="w-10 h-1 bg-neutral-600 rounded-full"></span>
@@ -672,7 +672,7 @@
       </div>
 
       <form id="formExpense" class="space-y-3">
-        <div class="flex items-center gap-4 text-sm text-neutral-300">
+        <div class="flex items-start gap-4 text-sm text-neutral-300 h-8 pt-1">
           <label class="flex items-center gap-1.5 cursor-pointer">
             <input type="radio" name="expType" value="recurring" checked class="accent-iosBlue" />
             <span>Recurring Bill</span>
@@ -715,11 +715,11 @@
         <div id="expTagWrap" class="hidden">
           <label class="block text-xs text-neutral-400 mb-1">Extra / Habit Tag (for History glance)</label>
           <select id="expTag" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white focus:outline-none focus:ring-2 focus:ring-iosBlue">
-            <option value="🍔 Fast Food">🍔 Fast Food</option>
-            <option value="🍽️ Restaurants">🍽️ Restaurants</option>
-            <option value="🎬 Entertainment">🎬 Entertainment</option>
-            <option value="👟 Shopping">👟 Shopping</option>
-            <option value="🧸 Kids & Household">🧸 Kids &amp; Household</option>
+            <option value="Fast Food">Fast Food</option>
+            <option value="Restaurants">Restaurants</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Kids & Household">Kids &amp; Household</option>
           </select>
         </div>
 
@@ -735,12 +735,12 @@
         </button>
       </form>
 
-      <form id="formExtraDebtPay" class="hidden flex flex-col justify-between space-y-3 h-[288px]">
+      <form id="formExtraDebtPay" class="hidden flex flex-col justify-between space-y-3 h-[300px]">
         <div id="noDebtsPayWarning" class="hidden text-xs text-neutral-400 bg-neutral-900 border border-neutral-800 rounded-xl p-3">
           No debts added yet. Switch to <strong>New Debt</strong> to add an installment loan first.
         </div>
         <div id="debtPayFields" class="space-y-3">
-          <div>
+          <div class="-mt-3">
             <label class="block text-xs text-neutral-400 mb-1">Select Debt</label>
             <select id="debtSelect" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white focus:outline-none focus:ring-2 focus:ring-iosBlue"></select>
           </div>
@@ -754,7 +754,7 @@
         </button>
       </form>
 
-      <form id="formNewDebt" class="hidden flex flex-col justify-between space-y-3 h-[288px]">
+      <form id="formNewDebt" class="hidden flex flex-col justify-between space-y-2.5 h-[300px]">
         <div>
           <label class="block text-xs text-neutral-400 mb-1">Debt Name</label>
           <input id="newDebtName" type="text" required placeholder="e.g., Auto Loan, Mortgage" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white focus:outline-none focus:ring-2 focus:ring-iosBlue" />
