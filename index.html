@@ -227,17 +227,21 @@
       display: none;
     }
     @keyframes titleFadeIn {
-      from {
+      0% {
         opacity: 0;
         transform: translateY(4px);
       }
-      to {
+      20% {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      100% {
         opacity: 1;
         transform: translateY(0);
       }
     }
     .title-fade-in {
-      animation: titleFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: titleFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     @keyframes buttonFadeIn {
       0% {
@@ -248,7 +252,7 @@
         opacity: 0;
         transform: scale(.9);
       }
-      to {
+      100% {
         opacity: 1;
         transform: scale(1);
       }
