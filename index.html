@@ -231,7 +231,7 @@
         opacity: 0;
         transform: translateY(4px);
       }
-      20% {
+      15% {
         opacity: 0;
         transform: translateY(4px);
       }
@@ -241,7 +241,7 @@
       }
     }
     .title-fade-in {
-      animation: titleFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: titleFadeIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     @keyframes buttonFadeIn {
       0% {
@@ -258,7 +258,21 @@
       }
     }
     .button-fade-in {
-      animation: buttonFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: buttonFadeIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes standardFadeIn {
+      0% {
+        opacity: 0;
+      }
+      10% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+    .standard-fade-in {
+      animation: standardFadeIn 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     @media (prefers-reduced-motion: reduce) {
       .title-fade-in {
@@ -310,7 +324,7 @@
               <span class="text-2xl pt-0.5">💸</span>
               <span>Expenses</span>
             </h1>
-            <p class="text-sm text-neutral-500 mt-0.5">My income's outcome</p>
+            <p class="standard-fade-in text-sm text-neutral-500 mt-0.5">My income's outcome</p>
           </div>
           <!-- BILLS / SAVE Summary Pill (Expenses ONLY) -->
           <div class="summary-pill text-right bg-transparent rounded-xl pr-1 pt-2.5 pb-0.5">
@@ -511,7 +525,7 @@
             <span class="text-2xl">🗓️</span>
             <span>Forecast</span>
           </h1>
-          <p class="text-sm text-neutral-500 mt-0.5">Rolling 12-month savings projection</p>
+          <p class="standard-fade-in text-sm text-neutral-500 mt-0.5">Rolling 12-month savings projection</p>
         </div>
       </header>
 
@@ -556,7 +570,7 @@
             <span class="text-2xl mt-0.5">🪨</span>
             <span>Debt</span>
           </h1>
-          <p class="text-sm text-neutral-500 mt-0.5">Installment loans</p>
+          <p class="standard-fade-in text-sm text-neutral-500 mt-0.5">Installment loans</p>
         </div>
         <button
           id="addDebtHeaderBtn"
@@ -591,7 +605,7 @@
             <span class="text-2xl mt-0.5">🧾</span>
             <span>History</span>
           </h1>
-          <p class="text-sm text-neutral-500 mt-0.5">Past months, etc</p>
+          <p class="standard-fade-in text-sm text-neutral-500 mt-0.5">Past months, etc</p>
         </div>
         <button
           id="openCloseMonthBtn"
