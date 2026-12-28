@@ -229,11 +229,11 @@
     @keyframes titleFadeIn {
       0% {
         opacity: 0;
-        transform: translateY(3px);
+        transform: translateY(2px);
       }
-      10% {
+      15% {
         opacity: 0;
-        transform: translateY(3px);
+        transform: translateY(2px);
       }
       100% {
         opacity: 1;
@@ -241,14 +241,14 @@
       }
     }
     .title-fade-in {
-      animation: titleFadeIn .6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: titleFadeIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     @keyframes buttonFadeIn {
       0% {
         opacity: 0;
         transform: scale(.95);
       }
-      20% {
+      15% {
         opacity: 0;
         transform: scale(.95);
       }
@@ -258,13 +258,13 @@
       }
     }
     .button-fade-in {
-      animation: buttonFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: buttonFadeIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     @keyframes standardFadeIn {
       0% {
         opacity: 0;
       }
-      10% {
+      20% {
         opacity: 0;
       }
       100% {
@@ -272,7 +272,7 @@
       }
     }
     .standard-fade-in {
-      animation: standardFadeIn .8s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: standardFadeIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .fast-fade-in {
       animation: standardFadeIn .5s cubic-bezier(0.22, 1, 0.36, 1) both;
