@@ -695,27 +695,27 @@
           </label>
         </div>
 
-        <div class="grid grid-cols-4 gap-2.5">
+        <div class="grid grid-cols-5 gap-2.5">
           <div class="col-span-1">
             <label class="block text-xs text-neutral-400 mb-1 ml-1">Emoji</label>
             <input id="expEmoji" type="text" maxlength="4" placeholder="" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-2 py-2.5 text-[15px] text-center text-white focus:outline-none focus:ring-2 focus:ring-iosBlue" />
           </div>
-          <div class="col-span-3">
+          <div class="col-span-4">
             <label class="block text-xs text-neutral-400 mb-1 ml-1">Description</label>
             <input id="expName" type="text" required placeholder="e.g., Rent, Groceries, Coffee" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white focus:outline-none focus:ring-2 focus:ring-iosBlue" />
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-2.5">
-          <div>
+        <div class="grid grid-cols-5 gap-3">
+          <div class="col-span-1">
             <label class="block text-xs text-neutral-400 mb-1 ml-1">Due Day</label>
-            <input id="expDue" type="text" placeholder="01" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white focus:outline-none focus:ring-2 focus:ring-iosBlue" />
+            <input id="expDue" type="text" placeholder="01" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-center text-[15px] text-white focus:outline-none focus:ring-2 focus:ring-iosBlue" />
           </div>
-          <div>
+          <div class="col-span-2">
             <label class="block text-xs text-neutral-400 mb-1 ml-1">Amount ($)</label>
             <input id="expAmount" type="number" step="0.01" required placeholder="0" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
           </div>
-          <div>
+          <div class="col-span-2">
             <label class="block text-xs text-neutral-400 mb-1 ml-1">Pay Period</label>
             <select id="expHalf" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-2 py-2.5 text-[15px] text-white focus:outline-none focus:ring-2 focus:ring-iosBlue">
               <option value="1">1st Half</option>
@@ -724,23 +724,25 @@
           </div>
         </div>
 
-        <div id="expTagWrap" class="hidden fade-in">
-          <label class="block text-xs text-neutral-400 mb-1 ml-1">Extra / Habit Tag (for History glance)</label>
-          <select id="expTag" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white focus:outline-none focus:ring-2 focus:ring-iosBlue">
-            <option value="Fast Food">Fast Food</option>
-            <option value="Restaurants">Restaurants</option>
-            <option value="Entertainment">Entertainment</option>
-            <option value="Shopping">Shopping</option>
-            <option value="Kids & Household">Kids &amp; Household</option>
-          </select>
-        </div>
+        <div class="flex items-start gap-10 -mt-1">
+          <label class="flex items-center shrink-0 gap-2 text-[14px] text-neutral-300 pl-1 pt-1 pb-3 cursor-pointer">
+            <input id="expCC" type="checkbox" class="w-4 h-4 accent-iosBlue rounded" />
+            <span class="inline-flex items-center gap-2">
+              <span>On credit card</span>
+            </span>
+          </label>
 
-        <label class="flex items-center gap-2 text-[14px] text-neutral-300 pl-1 pt-1 pb-3 cursor-pointer">
-          <input id="expCC" type="checkbox" class="w-4 h-4 accent-iosBlue rounded" />
-          <span class="inline-flex items-center gap-2">
-            <span>On credit card</span>
-          </span>
-        </label>
+          <div id="expTagWrap" class="hidden fade-in pt-1 pb-2 w-full">
+            <label class="block text-xs text-neutral-400 mb-1 ml-1">Extra / Habit Tag (for History glance)</label>
+            <select id="expTag" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white focus:outline-none focus:ring-2 focus:ring-iosBlue">
+              <option value="Fast Food">Fast Food</option>
+              <option value="Restaurants">Restaurants</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Kids & Household">Kids &amp; Household</option>
+            </select>
+          </div>
+        </div>
 
         <button type="submit" class="w-full bg-iosBlue hover:bg-blue-500 text-white font-semibold rounded-xl py-3 text-[15px] transition">
           Add Expense
@@ -772,19 +774,19 @@
             <label class="block text-xs text-neutral-400 mb-1 ml-1">Debt Name</label>
             <input id="newDebtName" type="text" required placeholder="e.g., Auto Loan, Mortgage" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white focus:outline-none focus:ring-2 focus:ring-iosBlue" />
           </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
+          <div class="grid grid-cols-9 gap-2.5">
+            <div class="col-span-3">
               <label class="block text-xs text-neutral-400 mb-1 ml-1">Balance ($)</label>
               <input id="newDebtBalance" type="number" step="0.01" required placeholder="12000" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
             </div>
-            <div>
+            <div class="col-span-2">
               <label class="block text-xs text-neutral-400 mb-1 ml-1">APR (%)</label>
               <input id="newDebtApr" type="number" step="0.01" placeholder="6.5" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
             </div>
-          </div>
-          <div>
-            <label class="block text-xs text-neutral-400 mb-1 ml-1">Locked Monthly Payment ($)</label>
-            <input id="newDebtMonthly" type="number" step="0.01" required placeholder="125" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
+            <div class="col-span-4">
+              <label class="block text-xs text-neutral-400 mb-1 ml-1">Monthly Payment ($)</label>
+              <input id="newDebtMonthly" type="number" step="0.01" required placeholder="125" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
+            </div>
           </div>
           <div class="pb-1">
             <label class="block text-xs text-neutral-400 mb-1 ml-1">Link to Recurring Expense (optional)</label>
@@ -810,45 +812,45 @@
       </div>
 
       <form id="formEditExpense" class="space-y-3">
-        <div class="grid grid-cols-4 gap-2.5">
+        <div class="grid grid-cols-5 gap-2.5">
           <div class="col-span-1">
             <label class="block text-xs text-neutral-400 mb-1 ml-1">Emoji</label>
             <input id="editExpEmoji" type="text" maxlength="4" placeholder="" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-2 py-2.5 text-[15px] text-center text-white focus:outline-none focus:ring-2 focus:ring-iosBlue" />
           </div>
-          <div class="col-span-3">
+          <div class="col-span-4">
             <label class="block text-xs text-neutral-400 mb-1 ml-1">Name</label>
             <input id="editExpName" type="text" required class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white focus:outline-none focus:ring-2 focus:ring-iosBlue" />
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
+        <div class="grid grid-cols-5 gap-3">
+          <div class="col-span-1">
             <label class="block text-xs text-neutral-400 mb-1 ml-1">Due Day</label>
-            <input id="editExpDue" type="text" placeholder="01" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white focus:outline-none focus:ring-2 focus:ring-iosBlue" />
+            <input id="editExpDue" type="text" placeholder="01" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-center text-[15px] text-white focus:outline-none focus:ring-2 focus:ring-iosBlue" />
           </div>
-          <div>
+          <div class="col-span-2">
             <label class="block text-xs text-neutral-400 mb-1 ml-1">Amount ($)</label>
             <input id="editExpAmount" type="number" step="0.01" required class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
           </div>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
+          <div class="col-span-2">
             <label class="block text-xs text-neutral-400 mb-1 ml-1">Pay Period</label>
             <select id="editExpHalf" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white focus:outline-none focus:ring-2 focus:ring-iosBlue">
               <option value="1">First Half</option>
               <option value="2">Second Half</option>
             </select>
           </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 pb-3">
           <div>
             <label class="block text-xs text-neutral-400 mb-1 ml-1">Frequency Note</label>
             <input id="editExpFreq" type="text" placeholder="e.g., bi-monthly" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white focus:outline-none focus:ring-2 focus:ring-iosBlue" />
           </div>
+          <label class="flex items-center gap-2 text-[15px] text-neutral-300 cursor-pointer pt-4 pl-2">
+            <input id="editExpCC" type="checkbox" class="w-4 h-4 accent-iosBlue rounded" />
+            <span class="inline-flex items-center gap-2">
+              <span>Paid with Credit Card</span>
+            </span>
+          </label>
         </div>
-        <label class="flex items-center gap-2 text-[15px] text-neutral-300 pl-1 pt-1 pb-3 cursor-pointer">
-          <input id="editExpCC" type="checkbox" class="w-4 h-4 accent-iosBlue rounded" />
-          <span class="inline-flex items-center gap-2">
-            <span>Paid with Credit Card</span>
-          </span>
-        </label>
 
         <button type="submit" class="w-full bg-iosBlue hover:bg-blue-500 text-white font-semibold rounded-xl py-3 text-[15px] transition">
           Save Changes
@@ -895,14 +897,14 @@
         </button>
       </form>
 
-      <div class="space-y-2 pt-2 border-t border-neutral-800">
+      <div class="space-y-2 mt-1 pt-3 pb-1 border-t border-neutral-700">
         <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">One-Off Adjustments</div>
-        <div id="forecastExistingAdjList" class="space-y-1.5"></div>
         <div class="grid grid-cols-5 gap-2 pt-1">
           <input id="forecastNewAdjLabel" type="text" placeholder="e.g., Tires" class="col-span-3 bg-neutral-900 border border-neutral-800 rounded-lg px-2.5 py-2 text-sm text-white" />
           <input id="forecastNewAdjAmt" type="number" step="50" placeholder="-1000" class="col-span-1 bg-neutral-900 border border-neutral-800 rounded-lg px-2 py-2 text-sm text-white tabular-nums" />
-          <button id="addForecastAdjBtn" type="button" class="col-span-1 bg-neutral-700 hover:bg-neutral-600 text-white text-xs font-semibold rounded-lg">Add</button>
+          <button id="addForecastAdjBtn" type="button" class="col-span-1 bg-neutral-700 hover:bg-neutral-600 text-white text-xs font-semibold rounded-lg h-8 mt-0.5">Add</button>
         </div>
+        <div id="forecastExistingAdjList" class="mt-1 space-y-1.5"></div>
       </div>
     </div>
   </div>
@@ -1761,9 +1763,9 @@
           return;
         }
         container.innerHTML = list.map(a => `
-          <div class="flex items-center justify-between gap-2 bg-neutral-900 border border-neutral-800 rounded-lg px-3 py-2 text-xs">
+          <div class="flex items-center justify-between gap-2 bg-neutral-900 border border-neutral-800 rounded-lg px-3 py-2.5 text-xs">
             <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
-              <input type="checkbox" ${a.enabled ? 'checked' : ''} data-action="toggle-adj" data-adj-id="${a.id}" class="w-4 h-4 accent-iosBlue" />
+              <input type="checkbox" ${a.enabled ? 'checked' : ''} data-action="toggle-adj" data-adj-id="${a.id}" class="w-3.5 h-3.5 accent-iosBlue" />
               <span class="truncate ${a.enabled ? 'text-white' : 'line-through text-neutral-500'}">
                 ${a.amount >= 0 ? '+' : '-'}$${fmt(Math.abs(a.amount))} ${escapeHtml(a.label)}
               </span>
