@@ -1889,12 +1889,12 @@
           window.visualViewport.addEventListener('resize', syncViewportHeight);
           window.visualViewport.addEventListener('scroll', syncViewportHeight);
         }
-        document.addEventListener('focusin', e => {
-          const sheet = e.target.closest('.sheet-animate');
-          if (sheet && e.target.matches('input, select, textarea')) {
-            setTimeout(() => e.target.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 120);
-          }
-        });
+        // document.addEventListener('focusin', e => {
+        //   const sheet = e.target.closest('.sheet-animate');
+        //   if (sheet && e.target.matches('input, select, textarea')) {
+        //     setTimeout(() => e.target.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 120);
+        //   }
+        // });
 
         document.querySelectorAll('.nav-tab').forEach(btn => {
           btn.addEventListener('click', () => switchTab(btn.dataset.tab));
