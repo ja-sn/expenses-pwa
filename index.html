@@ -226,17 +226,14 @@
     #landscapeGuard {
       display: none;
     }
-    .button-fade-in {
-      animation: titleFadeIn 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
     @keyframes buttonFadeIn {
       0% {
         opacity: 0;
-        transform: scale(.9);
+        transform: scale(.95);
       }
       15% {
         opacity: 0;
-        transform: scale(.9);
+        transform: scale(.94);
       }
       100% {
         opacity: 1;
@@ -244,7 +241,7 @@
       }
     }
     .button-fade-in {
-      animation: buttonFadeIn 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: buttonFadeIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     @keyframes standardFadeIn {
       0% {
@@ -261,7 +258,7 @@
       animation: standardFadeIn 2s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .title-fade-in {
-      animation: standardFadeIn 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: standardFadeIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .fast-fade-in {
       animation: standardFadeIn .5s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -597,7 +594,7 @@
             <span class="text-2xl mt-0.5">🧾</span>
             <span>History</span>
           </h1>
-          <p class="standard-fade-in text-sm text-neutral-500 mt-0.5">Past months, etc</p>
+          <p class="standard-fade-in text-sm text-neutral-500 mt-0.5">Past months & extra spend</p>
         </div>
         <button
           id="openCloseMonthBtn"
