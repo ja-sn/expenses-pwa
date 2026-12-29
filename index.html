@@ -106,7 +106,7 @@
     }
     .ios-checkbox.checked::after {
       content: '';
-      width: 4px;
+      width: 5px;
       height: 10px;
       border: solid #ffffff;
       border-width: 0 2px 2px 0;
@@ -217,8 +217,9 @@
       display: grid;
       grid-template-columns: 28px minmax(0, 1fr) auto;
       align-items: center;
-      gap: 6px;
-      padding: 12px 8px 12px 16px;
+      gap: 8px;
+      height: 64px;
+      padding: 0 8px 0 15px;
       width: 100%;
       box-sizing: border-box;
     }
@@ -332,7 +333,7 @@
         <div class="page-header flex items-end">
           <div class="px-1">
             <h1 class="page-title flex items-end font-bold tracking-tight flex items-start gap-2">
-              <span class="text-2xl">💸</span>
+              <span class="text-2xl -mt-0.5">💸</span>
               <span class="fade-in-right">Expenses</span>
             </h1>
             <p class="fade-in-slow text-sm text-neutral-500 mt-0.5">My income's outcome</p>
@@ -537,11 +538,11 @@
         <div id="debtSummaryCard" class="hidden ios-card p-4 border border-neutral-900/80 grid grid-cols-2 gap-3">
           <div>
             <div class="text-[13px] text-neutral-400 -mt-px">Total Balance</div>
-            <div id="debtTotalBalance" class="text-xl font-semibold text-white tabular-nums mt-1.5">$0</div>
+            <div id="debtTotalBalance" class="origin-left scale-90 text-2xl font-semibold text-white tabular-nums mt-1">$0</div>
           </div>
           <div class="text-right">
             <div class="text-[13px] text-neutral-400 -mt-px">Monthly Payments</div>
-            <div id="debtTotalMonthly" class="text-xl font-bold text-iosOrange tabular-nums mt-1.5">$0</div>
+            <div id="debtTotalMonthly" class="origin-left scale-90 text-2xl font-bold text-iosOrange tabular-nums mt-1">$0</div>
           </div>
         </div>
 
@@ -1358,13 +1359,13 @@
                 class="expense-row-label group"
                 title="Tap to edit ${escapeHtml(b.name)}"
               >
-                <div class="text-md min-w-0 space-x-1 ${b.paid ? 'line-through text-neutral-500' : 'text-white group-hover:text-iosBlue transition'}">
+                <div class="text-md min-w-0 space-x-1 ${b.paid ? 'line-through text-neutral-500' : 'text-white transition'}">
                   ${b.emoji ? `<span class="flex-shrink-0">${escapeHtml(b.emoji)}</span>` : ''}
-                  ${b.due ? `<span class="text-neutral-400 font-medium tabular-nums flex-shrink-0">${escapeHtml(b.due)}</span><span class="text-neutral-600 flex-shrink-0">|</span>` : ''}
+                  ${b.due ? `<span class="text-neutral-400 font-medium tabular-nums flex-shrink-0">${escapeHtml(b.due)}</span><span class="text-neutral-600 flex-shrink-0 pl-0.5">|</span>` : ''}
                   <span class="truncate">${escapeHtml(b.name)}</span>
                   ${b.freq ? `<span class="text-xs text-neutral-500 font-normal flex-shrink-0">(${escapeHtml(b.freq)})</span>` : ''}
                 </div>
-                ${linkedDebt ? `<div class="text-[11px] text-iosOrange/80 mt-0.5 truncate">Linked to ${escapeHtml(linkedDebt.name)}</div>` : ''}
+                ${linkedDebt ? `<div class="text-[12px] text-iosOrange pb-1 truncate">↑ Linked to ${escapeHtml(linkedDebt.name)}</div>` : ''}
                 ${b.adHoc && b.tag ? `<div class="text-xs text-neutral-500 mt-0.5 truncate">${escapeHtml(b.tag)}</div>` : ''}
               </button>
 
@@ -1373,14 +1374,14 @@
                   <button type="button" data-action="move-bill-up" data-id="${b.id}" ${idx === 0 ? 'disabled' : ''} class="reorder-btn" aria-label="Move ${escapeHtml(b.name)} up">&uarr;</button>
                   <button type="button" data-action="move-bill-down" data-id="${b.id}" ${idx === items.length - 1 ? 'disabled' : ''} class="reorder-btn" aria-label="Move ${escapeHtml(b.name)} down">&darr;</button>
                 ` : `
-                  <span class="text-xs text-neutral-500">$</span>
+                  <span class="text-xs text-neutral-500 -mr-1">$</span>
                   <input
                     type="number"
                     step="0.01"
                     value="${b.amount}"
                     data-action="edit-bill-amount"
                     data-id="${b.id}"
-                    class="w-[4.2rem] bg-neutral-800/75 hover:bg-neutral-700 focus:bg-neutral-800 text-left text-[15px] font-medium rounded px-1 py-1 tabular-nums focus:outline-none focus:ring-1 focus:ring-iosBlue ${b.paid ? 'text-neutral-500' : 'text-white'}"
+                    class="w-[4rem] bg-neutral-800/30 hover:bg-neutral-800 focus:bg-neutral-800 text-left text-[15px] font-medium rounded px-1 py-1 tabular-nums focus:outline-none focus:ring-1 focus:ring-iosBlue ${b.paid ? 'text-neutral-500' : 'text-white'}"
                     aria-label="Amount for ${escapeHtml(b.name)}"
                   />
                   <button
@@ -1417,7 +1418,7 @@
         const endBal = lastRow ? lastRow.endingBalance : state.forecastStartBalance;
         const endEl = document.getElementById('forecastYearEndLabel');
         endEl.textContent = `${endBal >= 0 ? '$' : '-$'}${fmt(Math.abs(Math.round(endBal)))}`;
-        endEl.className = endBal >= 0 ? 'text-xl font-semibold text-white mt-1 tabular-nums' : 'text-xl font-semibold text-iosRed mt-1 tabular-nums';
+        endEl.className = endBal >= 0 ? 'origin-left scale-90 text-2xl font-semibold text-white mt-0.5 tabular-nums' : 'origin-left scale-90 text-2xl font-semibold text-iosRed mt-0.5 tabular-nums';
 
         const container = document.getElementById('forecastList');
         container.innerHTML = rows.map(r => {
@@ -1515,15 +1516,15 @@
 
               <div class="grid grid-cols-3 gap-2 text-xs">
                 <div>
-                  <label class="block text-xs text-neutral-400 mb-1 ml-1">Balance ($)</label>
+                  <label class="block text-xs text-neutral-400 mb-1">Balance ($)</label>
                   <input type="number" step="0.01" value="${d.balance}" data-action="edit-debt" data-field="balance" data-id="${d.id}" class="w-full bg-neutral-900 border border-neutral-800 rounded-lg px-2 py-2 text-sm text-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
                 </div>
                 <div>
-                  <label class="block text-xs text-neutral-400 mb-1 ml-1">APR (%)</label>
+                  <label class="block text-xs text-neutral-400 mb-1">APR (%)</label>
                   <input type="number" step="0.01" value="${d.apr}" data-action="edit-debt" data-field="apr" data-id="${d.id}" class="w-full bg-neutral-900 border border-neutral-800 rounded-lg px-2 py-2 text-sm text-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
                 </div>
                 <div>
-                  <label class="block text-xs text-neutral-400 mb-1 ml-1">Monthly ($)</label>
+                  <label class="block text-xs text-neutral-400 mb-1">Monthly ($)</label>
                   <input type="number" step="0.01" value="${d.monthlyPayment}" data-action="edit-debt" data-field="monthlyPayment" data-id="${d.id}" class="w-full bg-neutral-900 border border-neutral-800 rounded-lg px-2 py-2 text-sm text-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
                 </div>
               </div>
