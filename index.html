@@ -256,113 +256,46 @@
       display: none;
     }
     @keyframes FadeIn {
-      0% {
-        opacity: 0;
-      }
-      5% {
-        opacity: 0;
-      }
-      100% {
-        opacity: 1;
-      }
+      0% { opacity: 0; }
+      5% { opacity: 0; }
+      100% { opacity: 1; }
     }
-    .fade-in {
-      animation: FadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .fade-in-fast {
-      animation: FadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .fade-in-slow {
-      animation: FadeIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
+    .fade-in { animation: FadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .fade-in-fast { animation: FadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .fade-in-slow { animation: FadeIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
     @keyframes FadeInRight {
-      0% {
-        opacity: 0;
-        transform: translateX(-10px);
-      }
-      10% {
-        opacity: 0;
-        transform: translateX(-10px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0);
-      }
+      0% { opacity: 0; transform: translateX(-10px); }
+      10% { opacity: 0; transform: translateX(-10px); }
+      100% { opacity: 1; transform: translateX(0); }
     }
-    .fade-in-right {
-      animation: FadeInRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
+    .fade-in-right { animation: FadeInRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
     @keyframes FadeInUp {
-      0% {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      10% {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      0% { opacity: 0; transform: translateY(10px); }
+      10% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
-    .fade-in-up {
-      animation: FadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
+    .fade-in-up { animation: FadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
     @keyframes FadeInDown {
-      0% {
-        opacity: 0.6;
-        transform: translateY(-6px);
-      }
-      5% {
-        opacity: 0.6;
-        transform: translateY(-6px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      0% { opacity: 0.6; transform: translateY(-6px); }
+      5% { opacity: 0.6; transform: translateY(-6px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
-    .fade-in-down {
-      animation: FadeInDown 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
+    .fade-in-down { animation: FadeInDown 1s cubic-bezier(0.22, 1, 0.36, 1) both; }
     @keyframes toastFadeOut {
-      from {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      to {
-        opacity: 0;
-        transform: translateY(-6px);
-      }
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-6px); }
     }
-    .toast-fade-out {
-      animation: toastFadeOut 0.25s cubic-bezier(0.32, 0, 0.67, 0) both;
-    }
-    /* Tracks visible height above the iOS keyboard when supported */
+    .toast-fade-out { animation: toastFadeOut 0.25s cubic-bezier(0.32, 0, 0.67, 0) both; }
     .modal-backdrop {
       inset: auto 0 0 0;
       bottom: auto;
       height: var(--vvh, 100dvh);
     }
     @media (prefers-reduced-motion: reduce) {
-      .fade-in-down {
-        animation: none;
-      }
-      .fade-in-up {
-        animation: none;
-      }
-      .fade-in-right {
-        animation: none;
-      }
-      .toast-fade-out {
-        animation: none;
-      }
+      .fade-in-down, .fade-in-up, .fade-in-right, .toast-fade-out { animation: none; }
     }
     @media (orientation: landscape) and (max-height: 520px) {
-      #landscapeGuard {
-        display: flex;
-      }
+      #landscapeGuard { display: flex; }
     }
   </style>
 </head>
@@ -395,8 +328,6 @@
     <!-- TAB 1: EXPENSES (Cash Flow)                -->
     <!-- ========================================== -->
     <section id="view-cashflow" class="space-y-5">
-      
-      <!-- Page-Specific Header -->
       <header class="space-y-5">
         <div class="page-header flex items-end">
           <div class="px-1">
@@ -406,7 +337,6 @@
             </h1>
             <p class="fade-in-slow text-sm text-neutral-500 mt-0.5">My income's outcome</p>
           </div>
-          <!-- BILLS / SAVE Summary Pill (Expenses ONLY) -->
           <div class="summary-pill fade-in-slow text-right bg-transparent rounded-xl pr-1 pt-2.5 pb-0.5">
             <div class="text-[10px] uppercase tracking-wider text-neutral-400 font-medium pb-0.5">Bills / Save</div>
             <div class="text-lg font-semibold tabular-nums leading-snug">
@@ -418,26 +348,16 @@
         </div>
       </header>
 
-      <!-- Subtle New-Month Rollover Reminder Banner -->
       <div id="newMonthBanner" class="hidden ios-card p-4 border border-iosBlue/40 bg-iosBlue/10 flex items-center justify-between gap-3">
         <div class="min-w-0 flex-1">
           <div id="newMonthBannerTitle" class="text-[15px] font-semibold text-white">New month — close out last month?</div>
           <p class="text-xs text-neutral-300 mt-0.5">Archive last month's totals and start fresh.</p>
         </div>
         <div class="flex items-center gap-1.5 flex-shrink-0">
-          <button
-            id="bannerCloseOutBtn"
-            type="button"
-            class="bg-iosBlue hover:bg-blue-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition whitespace-nowrap"
-          >
+          <button id="bannerCloseOutBtn" type="button" class="bg-iosBlue hover:bg-blue-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition whitespace-nowrap">
             Close Out
           </button>
-          <button
-            id="dismissNewMonthBannerBtn"
-            type="button"
-            aria-label="Dismiss reminder"
-            class="p-2 text-neutral-400 hover:text-white rounded-xl transition"
-          >
+          <button id="dismissNewMonthBannerBtn" type="button" aria-label="Dismiss reminder" class="p-2 text-neutral-400 hover:text-white rounded-xl transition">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -451,21 +371,12 @@
         <div id="firstHalfCard" class="ios-card border border-neutral-900/80 overflow-hidden">
           <div class="half-header">
             <div class="half-header-top">
-              <button
-                id="toggleFirstHalfBtn"
-                type="button"
-                class="half-title-group flex items-end text-left pb-1 hover:opacity-90 transition"
-              >
+              <button id="toggleFirstHalfBtn" type="button" class="half-title-group flex items-end text-left pb-1 hover:opacity-90 transition">
                 <span class="half-label">First Half</span>
                 <div id="firstHalfSummary" class="text-sm font-medium tabular-nums"></div>
               </button>
               <div class="half-actions">
-                <button
-                  type="button"
-                  id="firstHalfChevronBtn"
-                  class="p-1.5 text-neutral-400 transition"
-                  aria-label="Collapse First Half"
-                >
+                <button type="button" id="firstHalfChevronBtn" class="p-1.5 text-neutral-400 transition" aria-label="Collapse First Half">
                   <svg id="firstHalfChevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
                   </svg>
@@ -475,14 +386,7 @@
             <div>
               <div class="flex justify-between items-end px-0.5 h-10">
                 <span id="firstHalfRemainingBadge" class="remaining-pill pt-0.5 text-[13px] font-medium tabular-nums">$0 left</span>
-                <button
-                  type="button"
-                  id="reorderFirstHalfBtn"
-                  data-action="toggle-reorder"
-                  data-half="1"
-                  class="text-xs text-neutral-500 hover:text-white bg-neutral-900 border border-neutral-800 px-2.5 py-1.5 rounded-lg transition"
-                  title="Toggle manual reorder mode"
-                >
+                <button type="button" id="reorderFirstHalfBtn" data-action="toggle-reorder" data-half="1" class="text-xs text-neutral-500 hover:text-white bg-neutral-900 border border-neutral-800 px-2.5 py-1.5 rounded-lg transition" title="Toggle manual reorder mode">
                   Reorder
                 </button>
               </div>
@@ -498,21 +402,12 @@
         <div id="secondHalfCard" class="ios-card border border-neutral-900/80 overflow-hidden">
           <div class="half-header">
             <div class="half-header-top">
-              <button
-                id="toggleSecondHalfBtn"
-                type="button"
-                class="half-title-group flex items-end text-left hover:opacity-90 transition"
-              >
+              <button id="toggleSecondHalfBtn" type="button" class="half-title-group flex items-end text-left hover:opacity-90 transition">
                 <span class="half-label">Second Half</span>
                 <div id="secondHalfSummary" class="text-[13px] font-medium tabular-nums"></div>
               </button>
               <div class="half-actions">
-                <button
-                  type="button"
-                  id="secondHalfChevronBtn"
-                  class="p-1.5 text-neutral-400 transition"
-                  aria-label="Collapse Second Half"
-                >
+                <button type="button" id="secondHalfChevronBtn" class="p-1.5 text-neutral-400 transition" aria-label="Collapse Second Half">
                   <svg id="secondHalfChevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
                   </svg>
@@ -522,14 +417,7 @@
             <div>
               <div class="flex justify-between items-end px-0.5 h-10">
                 <span id="secondHalfRemainingBadge" class="remaining-pill pt-0.5 text-[13px] font-medium tabular-nums">$0 left</span>
-                <button
-                  type="button"
-                  id="reorderSecondHalfBtn"
-                  data-action="toggle-reorder"
-                  data-half="2"
-                  class="text-xs font-medium text-neutral-400 hover:text-white bg-neutral-900 border border-neutral-800 px-2.5 py-1.5 rounded-lg transition"
-                  title="Toggle manual reorder mode"
-                >
+                <button type="button" id="reorderSecondHalfBtn" data-action="toggle-reorder" data-half="2" class="text-xs font-medium text-neutral-400 hover:text-white bg-neutral-900 border border-neutral-800 px-2.5 py-1.5 rounded-lg transition" title="Toggle manual reorder mode">
                   Reorder
                 </button>
               </div>
@@ -541,33 +429,19 @@
           <div id="secondHalfList" class="divide-y divide-white/5 border-t border-[#2C2C2E]"></div>
         </div>
 
-        <!-- Editable Bi-Monthly Paycheck Bar (Expenses ONLY) -->
+        <!-- Editable Bi-Monthly Paycheck Bar -->
         <div class="ios-card pl-4 pr-3.5 py-3 flex items-center justify-between gap-3 border border-neutral-900/80">
           <span class="text-md text-white whitespace-nowrap">Paycheck</span>
           <div class="grid grid-cols-2 gap-3 flex-shrink-0">
             <label class="flex items-center gap-1.5">
               <span class="flex justify-center items-center w-5 h-5 text-xs text-neutral-400 font-medium rounded-full bg-white/5">1</span>
               <span class="text-neutral-400 text-[15px]">$</span>
-              <input
-                id="paycheck1Input"
-                type="number"
-                step="1"
-                placeholder="0"
-                class="w-16 bg-neutral-800 text-white text-right font-medium text-[14px] rounded-xl px-2.5 py-1.5 opacity-60 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-iosBlue tabular-nums"
-                aria-label="Paycheck 1"
-              />
+              <input id="paycheck1Input" type="number" step="1" placeholder="0" class="w-16 bg-neutral-800 text-white text-right font-medium text-[14px] rounded-xl px-2.5 py-1.5 opacity-60 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-iosBlue tabular-nums" aria-label="Paycheck 1" />
             </label>
             <label class="flex items-center gap-1.5">
               <span class="flex justify-center items-center w-5 h-5 text-xs text-neutral-400 font-medium rounded-full bg-white/5">2</span>
               <span class="text-neutral-400 text-[15px]">$</span>
-              <input
-                id="paycheck2Input"
-                type="number"
-                step="1"
-                placeholder="0"
-                class="w-16 bg-neutral-800 text-white text-right font-medium text-[14px] rounded-xl px-2.5 py-1.5 opacity-60 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-iosBlue tabular-nums"
-                aria-label="Paycheck 2"
-              />
+              <input id="paycheck2Input" type="number" step="1" placeholder="0" class="w-16 bg-neutral-800 text-white text-right font-medium text-[14px] rounded-xl px-2.5 py-1.5 opacity-60 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-iosBlue tabular-nums" aria-label="Paycheck 2" />
             </label>
           </div>
         </div>
@@ -584,12 +458,7 @@
               Enter your paychecks above, then add your recurring bills split across the first and second half of the month to get started.
             </p>
           </div>
-          <button
-            type="button"
-            data-action="open-quick-add"
-            data-modal-tab="expense"
-            class="bg-iosBlue hover:bg-blue-500 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition"
-          >
+          <button type="button" data-action="open-quick-add" data-modal-tab="expense" class="bg-iosBlue hover:bg-blue-500 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition">
             + Add First Expense
           </button>
         </div>
@@ -598,7 +467,6 @@
       <p class="flex justify-center items-center text-xs text-neutral-500 text-center pb-1">
         Tap expense name to edit &bull; <span class="pt-0.5 px-1"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="#f3f3f3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"></rect><line x1="2" y1="10" x2="22" y2="10" stroke="#000000" stroke-width="2"></line></svg></span> equals on credit card
       </p>
-
     </section>
 
     <!-- ========================================== -->
@@ -644,7 +512,7 @@
             <span class="text-xs text-neutral-500">Tap a month to adjust</span>
           </div>
           <div id="forecastList" class="divide-y divide-white/5"></div>
-        </div> 
+        </div>
       </div>
     </section>
 
@@ -660,17 +528,12 @@
           </h1>
           <p class="fade-in-slow text-sm text-neutral-500 mt-0.5">Installment loans</p>
         </div>
-        <button
-          id="addDebtHeaderBtn"
-          type="button"
-          class="summary-pill fade-in-slow bg-iosBlue hover:bg-blue-500 text-white text-sm font-semibold px-3.5 py-2 rounded-full transition"
-        >
+        <button id="addDebtHeaderBtn" type="button" class="summary-pill fade-in-slow bg-iosBlue hover:bg-blue-500 text-white text-sm font-semibold px-3.5 py-2 rounded-full transition">
           + Add Debt
         </button>
       </header>
 
       <div class="fade-in-down space-y-5">
-
         <div id="debtSummaryCard" class="hidden ios-card p-4 border border-neutral-900/80 grid grid-cols-2 gap-3">
           <div>
             <div class="text-[13px] text-neutral-400 -mt-px">Total Balance</div>
@@ -683,7 +546,6 @@
         </div>
 
         <div id="debtList" class="space-y-5"></div>
-
       </div>
     </section>
 
@@ -699,11 +561,7 @@
           </h1>
           <p class="fade-in-slow text-sm text-neutral-500 mt-0.5">Past months & extra spend</p>
         </div>
-        <button
-          id="openCloseMonthBtn"
-          type="button"
-          class="summary-pill fade-in-slow bg-iosBlue hover:bg-blue-500 text-white text-sm font-semibold px-3.5 py-2 rounded-full transition"
-        >
+        <button id="openCloseMonthBtn" type="button" class="summary-pill fade-in-slow bg-iosBlue hover:bg-blue-500 text-white text-sm font-semibold px-3.5 py-2 rounded-full transition">
           Save Snapshot
         </button>
       </header>
@@ -742,17 +600,10 @@
             <p class="text-sm text-neutral-500 mt-2">Export a JSON backup or restore one on another device.</p>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
-            <button
-              id="exportBackupBtn"
-              type="button"
-              class="bg-neutral-800 hover:bg-neutral-700 text-white text-sm font-semibold py-2.5 rounded-xl transition"
-            >
+            <button id="exportBackupBtn" type="button" class="bg-neutral-800 hover:bg-neutral-700 text-white text-sm font-semibold py-2.5 rounded-xl transition">
               Export .json
             </button>
-            <label
-              for="importBackupInput"
-              class="bg-neutral-800 hover:bg-neutral-700 text-white text-sm font-semibold py-2.5 rounded-xl transition text-center cursor-pointer"
-            >
+            <label for="importBackupInput" class="bg-neutral-800 hover:bg-neutral-700 text-white text-sm font-semibold py-2.5 rounded-xl transition text-center cursor-pointer">
               Import .json
             </label>
             <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden" />
@@ -768,7 +619,6 @@
   <!-- ========================================== -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-neutral-950/30 backdrop-blur-lg border-t border-neutral-800/90 bottom-nav-safe">
     <div class="max-w-md mx-auto grid grid-cols-5 items-center px-2 pt-2">
-      <!-- Tab 1: Expenses -->
       <button type="button" data-tab="cashflow" aria-label="Expenses" class="nav-tab flex items-center justify-center py-2 text-iosBlue transition">
         <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="8" y1="6" x2="21" y2="6"></line>
@@ -780,7 +630,6 @@
         </svg>
       </button>
 
-      <!-- Tab 2: Forecast -->
       <button type="button" data-tab="forecast" aria-label="Forecast" class="nav-tab flex items-center justify-center py-2 text-neutral-500 hover:text-neutral-300 transition">
         <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
@@ -789,14 +638,8 @@
       </button>
 
       <div class="relative flex items-center justify-center h-12">
-        <!-- Center '+' Quick-Add Button -->
         <div class="absolute top-0 center -mt-4 flex items-center justify-center w-14 h-14 border-2 border-white rounded-full">
-          <button
-            id="navAddBtn"
-            type="button"
-            aria-label="Quick Add"
-            class="w-full h-full rounded-full bg-iosBlue hover:brightness-110 active:scale-95 text-white flex items-center justify-center transition"
-          >
+          <button id="navAddBtn" type="button" aria-label="Quick Add" class="w-full h-full rounded-full bg-iosBlue hover:brightness-110 active:scale-95 text-white flex items-center justify-center transition">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -805,7 +648,6 @@
         </div>
       </div>
 
-      <!-- Tab 3: Debt -->
       <button type="button" data-tab="debt" aria-label="Debt" class="nav-tab flex items-center justify-center py-2 text-neutral-500 hover:text-neutral-300 transition">
         <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
@@ -813,7 +655,6 @@
         </svg>
       </button>
 
-      <!-- Tab 4: History -->
       <button type="button" data-tab="history" aria-label="History" class="nav-tab flex items-center justify-center py-2 text-neutral-500 hover:text-neutral-300 transition">
         <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9"></circle>
@@ -906,7 +747,7 @@
         </button>
       </form>
 
-      <form id="formExtraDebtPay" class="hidden flex flex-col justify-between space-y-3 h-[299px]">
+      <form id="formExtraDebtPay" class="hidden flex flex-col justify-between space-y-3 min-h-[299px]">
         <div id="noDebtsPayWarning" class="hidden text-xs text-neutral-400 bg-neutral-900 border border-neutral-800 rounded-xl p-3">
           No debts added yet. Switch to <strong>New Debt</strong> to add an installment loan first.
         </div>
@@ -925,24 +766,30 @@
         </button>
       </form>
 
-      <form id="formNewDebt" class="hidden flex flex-col justify-between space-y-2.5 h-[299px]">
-        <div>
-          <label class="block text-xs text-neutral-400 mb-1 ml-1">Debt Name</label>
-          <input id="newDebtName" type="text" required placeholder="e.g., Auto Loan, Mortgage" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white focus:outline-none focus:ring-2 focus:ring-iosBlue" />
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
+      <form id="formNewDebt" class="hidden flex flex-col justify-between space-y-3 min-h-[299px]">
+        <div class="space-y-3">
           <div>
-            <label class="block text-xs text-neutral-400 mb-1 ml-1">Balance ($)</label>
-            <input id="newDebtBalance" type="number" step="0.01" required placeholder="12000" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
+            <label class="block text-xs text-neutral-400 mb-1 ml-1">Debt Name</label>
+            <input id="newDebtName" type="text" required placeholder="e.g., Auto Loan, Mortgage" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white focus:outline-none focus:ring-2 focus:ring-iosBlue" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs text-neutral-400 mb-1 ml-1">Balance ($)</label>
+              <input id="newDebtBalance" type="number" step="0.01" required placeholder="12000" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
+            </div>
+            <div>
+              <label class="block text-xs text-neutral-400 mb-1 ml-1">APR (%)</label>
+              <input id="newDebtApr" type="number" step="0.01" placeholder="6.5" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
+            </div>
           </div>
           <div>
-            <label class="block text-xs text-neutral-400 mb-1 ml-1">APR (%)</label>
-            <input id="newDebtApr" type="number" step="0.01" placeholder="6.5" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
+            <label class="block text-xs text-neutral-400 mb-1 ml-1">Locked Monthly Payment ($)</label>
+            <input id="newDebtMonthly" type="number" step="0.01" required placeholder="125" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
           </div>
-        </div>
-        <div class="pb-2">
-          <label class="block text-xs text-neutral-400 mb-1 ml-1">Locked Monthly Payment ($)</label>
-          <input id="newDebtMonthly" type="number" step="0.01" required placeholder="125" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
+          <div class="pb-1">
+            <label class="block text-xs text-neutral-400 mb-1 ml-1">Link to Recurring Expense (optional)</label>
+            <select id="newDebtLinkedBill" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2.5 text-[15px] text-white focus:outline-none focus:ring-2 focus:ring-iosBlue"></select>
+          </div>
         </div>
         <button type="submit" class="w-full bg-iosBlue hover:bg-blue-500 text-white font-semibold rounded-xl py-3 text-[15px] transition">
           Save Debt
@@ -1008,11 +855,7 @@
         </button>
 
         <div class="pt-1">
-          <button
-            type="button"
-            id="askDeleteExpenseBtn"
-            class="w-full text-iosRed hover:bg-iosRed/10 text-sm font-semibold rounded-xl py-2.5 transition"
-          >
+          <button type="button" id="askDeleteExpenseBtn" class="w-full text-iosRed hover:bg-iosRed/10 text-sm font-semibold rounded-xl py-2.5 transition">
             Delete Expense
           </button>
           <div id="deleteExpenseConfirmBar" class="hidden mt-2 bg-neutral-900 border border-iosRed/50 rounded-lg p-2.5 flex items-center justify-between gap-2 text-xs">
@@ -1202,14 +1045,24 @@
         const fallback = Number(candidate.paycheckPerHalf) || 0;
         merged.paycheck1 = Number(candidate.paycheck1 ?? fallback) || 0;
         merged.paycheck2 = Number(candidate.paycheck2 ?? fallback) || 0;
-        merged.forecastStartBalance = Number(merged.forecastStartBalance) || 0;
-        merged.forecastDefaultDelta = Number(merged.forecastDefaultDelta) || 0;
-        merged.bills = Array.isArray(merged.bills) ? merged.bills : [];
-        merged.forecastMonths = Array.isArray(merged.forecastMonths) && merged.forecastMonths.length
-          ? merged.forecastMonths
+        merged.forecastStartBalance = Number(candidate.forecastStartBalance) || 0;
+        merged.forecastDefaultDelta = Number(candidate.forecastDefaultDelta) || 0;
+        merged.bills = Array.isArray(candidate.bills)
+          ? candidate.bills.map(b => ({
+              ...b,
+              lastAppliedPrincipal: typeof b.lastAppliedPrincipal === 'number' ? b.lastAppliedPrincipal : null
+            }))
+          : [];
+        merged.forecastMonths = Array.isArray(candidate.forecastMonths) && candidate.forecastMonths.length
+          ? candidate.forecastMonths
           : generateRollingMonths();
-        merged.debts = Array.isArray(merged.debts) ? merged.debts : [];
-        merged.history = Array.isArray(merged.history) ? merged.history : [];
+        merged.debts = Array.isArray(candidate.debts)
+          ? candidate.debts.map(d => ({
+              ...d,
+              linkedBillId: typeof d.linkedBillId === 'string' && d.linkedBillId ? d.linkedBillId : null
+            }))
+          : [];
+        merged.history = Array.isArray(candidate.history) ? candidate.history : [];
         return merged;
       }
 
@@ -1283,7 +1136,7 @@
         el.classList.remove('hidden');
         if (pill) {
           pill.classList.remove('toast-fade-out', 'fade-in-down');
-          void pill.offsetWidth; // restart enter animation
+          void pill.offsetWidth;
           pill.classList.add('fade-in-down');
         }
 
@@ -1298,6 +1151,43 @@
           el.classList.add('hidden');
           if (pill) pill.classList.remove('toast-fade-out');
         }, 2200);
+      }
+
+      function toggleBillPaidWithDebtSync(billId) {
+        const item = state.bills.find(b => b.id === billId);
+        if (!item) return;
+
+        const linkedDebt = state.debts.find(d => d.linkedBillId === item.id);
+        const nextPaid = !item.paid;
+        let toastMsg = null;
+
+        if (nextPaid) {
+          item.paid = true;
+          if (linkedDebt) {
+            const balance = Math.max(0, Number(linkedDebt.balance) || 0);
+            const apr = Math.max(0, Number(linkedDebt.apr) || 0);
+            const payment = Math.max(0, Number(item.amount) || 0);
+            const monthlyInterest = balance * (apr / 100 / 12);
+            const principalPaid = Math.min(balance, Math.max(0, payment - monthlyInterest));
+            const roundedPrincipal = Math.round(principalPaid * 100) / 100;
+
+            linkedDebt.balance = Math.max(0, Math.round((balance - roundedPrincipal) * 100) / 100);
+            item.lastAppliedPrincipal = roundedPrincipal;
+            toastMsg = `Paid ${item.name} · -$${fmtSmart(roundedPrincipal)} principal on ${linkedDebt.name}`;
+          }
+        } else {
+          item.paid = false;
+          if (linkedDebt && typeof item.lastAppliedPrincipal === 'number' && item.lastAppliedPrincipal > 0) {
+            const restored = item.lastAppliedPrincipal;
+            linkedDebt.balance = Math.round((Number(linkedDebt.balance || 0) + restored) * 100) / 100;
+            toastMsg = `Unpaid ${item.name} · restored $${fmtSmart(restored)} to ${linkedDebt.name}`;
+          }
+          item.lastAppliedPrincipal = null;
+        }
+
+        saveState();
+        renderAll();
+        if (toastMsg) showToast(toastMsg, 'check');
       }
 
       function calcCashFlow() {
@@ -1409,6 +1299,7 @@
         renderDebts();
         renderHistory(cf);
         populateDebtSelect();
+        populateNewDebtBillSelect();
       }
 
       function renderHalfSummary(prefix, total, left, unpaid, pct) {
@@ -1446,75 +1337,65 @@
           return;
         }
 
-        container.innerHTML = items.map((b, idx) => `
-          <div class="expense-row hover:bg-neutral-800/30 transition">
-            <button
-              type="button"
-              data-action="toggle-paid"
-              data-id="${b.id}"
-              class="ios-checkbox ${b.paid ? 'checked' : ''}"
-              aria-label="Mark ${escapeHtml(b.name)} as paid"
-            ></button>
+        container.innerHTML = items.map((b, idx) => {
+          const linkedDebt = state.debts.find(d => d.linkedBillId === b.id);
+          return `
+            <div class="expense-row hover:bg-neutral-800/30 transition">
+              <button
+                type="button"
+                data-action="toggle-paid"
+                data-id="${b.id}"
+                class="ios-checkbox ${b.paid ? 'checked' : ''}"
+                aria-label="Mark ${escapeHtml(b.name)} as paid"
+              ></button>
 
-            <button
-              type="button"
-              data-action="open-edit-expense"
-              data-id="${b.id}"
-              class="expense-row-label group"
-              title="Tap to edit ${escapeHtml(b.name)}"
-            >
-              <div class="text-md min-w-0 space-x-1 ${b.paid ? 'line-through text-neutral-500' : 'text-white group-hover:text-iosBlue transition'}">
-                ${b.emoji ? `<span class="flex-shrink-0">${escapeHtml(b.emoji)}</span>` : ''}
-                ${b.due ? `<span class="text-neutral-400 font-medium tabular-nums flex-shrink-0">${escapeHtml(b.due)}</span><span class="text-neutral-600 flex-shrink-0">|</span>` : ''}
-                <span class="truncate">${escapeHtml(b.name)}</span>
-                ${b.freq ? `<span class="text-xs text-neutral-500 font-normal flex-shrink-0">(${escapeHtml(b.freq)})</span>` : ''}
+              <button
+                type="button"
+                data-action="open-edit-expense"
+                data-id="${b.id}"
+                class="expense-row-label group"
+                title="Tap to edit ${escapeHtml(b.name)}"
+              >
+                <div class="text-md min-w-0 space-x-1 ${b.paid ? 'line-through text-neutral-500' : 'text-white group-hover:text-iosBlue transition'}">
+                  ${b.emoji ? `<span class="flex-shrink-0">${escapeHtml(b.emoji)}</span>` : ''}
+                  ${b.due ? `<span class="text-neutral-400 font-medium tabular-nums flex-shrink-0">${escapeHtml(b.due)}</span><span class="text-neutral-600 flex-shrink-0">|</span>` : ''}
+                  <span class="truncate">${escapeHtml(b.name)}</span>
+                  ${b.freq ? `<span class="text-xs text-neutral-500 font-normal flex-shrink-0">(${escapeHtml(b.freq)})</span>` : ''}
+                </div>
+                ${linkedDebt ? `<div class="text-[11px] text-iosOrange/80 mt-0.5 truncate">Linked to ${escapeHtml(linkedDebt.name)}</div>` : ''}
+                ${b.adHoc && b.tag ? `<div class="text-xs text-neutral-500 mt-0.5 truncate">${escapeHtml(b.tag)}</div>` : ''}
+              </button>
+
+              <div class="expense-row-controls">
+                ${isReordering ? `
+                  <button type="button" data-action="move-bill-up" data-id="${b.id}" ${idx === 0 ? 'disabled' : ''} class="reorder-btn" aria-label="Move ${escapeHtml(b.name)} up">&uarr;</button>
+                  <button type="button" data-action="move-bill-down" data-id="${b.id}" ${idx === items.length - 1 ? 'disabled' : ''} class="reorder-btn" aria-label="Move ${escapeHtml(b.name)} down">&darr;</button>
+                ` : `
+                  <span class="text-xs text-neutral-500">$</span>
+                  <input
+                    type="number"
+                    step="0.01"
+                    value="${b.amount}"
+                    data-action="edit-bill-amount"
+                    data-id="${b.id}"
+                    class="w-[4.2rem] bg-neutral-800/75 hover:bg-neutral-700 focus:bg-neutral-800 text-left text-[15px] font-medium rounded px-1 py-1 tabular-nums focus:outline-none focus:ring-1 focus:ring-iosBlue ${b.paid ? 'text-neutral-500' : 'text-white'}"
+                    aria-label="Amount for ${escapeHtml(b.name)}"
+                  />
+                  <button
+                    type="button"
+                    data-action="toggle-cc"
+                    data-id="${b.id}"
+                    class="p-2 rounded-lg transition ${b.cc ? 'text-white opacity-75' : 'text-neutral-600 hover:text-neutral-400'}"
+                    title="Toggle credit card"
+                    aria-label="Toggle credit card for ${escapeHtml(b.name)}"
+                  >
+                    ${renderCardSvg(!!b.cc)}
+                  </button>
+                `}
               </div>
-              ${b.adHoc && b.tag ? `<div class="text-xs text-neutral-500 mt-0.5 truncate">${escapeHtml(b.tag)}</div>` : ''}
-            </button>
-
-            <div class="expense-row-controls">
-              ${isReordering ? `
-                <button
-                  type="button"
-                  data-action="move-bill-up"
-                  data-id="${b.id}"
-                  ${idx === 0 ? 'disabled' : ''}
-                  class="reorder-btn"
-                  aria-label="Move ${escapeHtml(b.name)} up"
-                >&uarr;</button>
-                <button
-                  type="button"
-                  data-action="move-bill-down"
-                  data-id="${b.id}"
-                  ${idx === items.length - 1 ? 'disabled' : ''}
-                  class="reorder-btn"
-                  aria-label="Move ${escapeHtml(b.name)} down"
-                >&darr;</button>
-              ` : `
-                <span class="text-xs text-neutral-500">$</span>
-                <input
-                  type="number"
-                  step="0.01"
-                  value="${b.amount}"
-                  data-action="edit-bill-amount"
-                  data-id="${b.id}"
-                  class="w-[4.2rem] bg-neutral-800/75 hover:bg-neutral-700 focus:bg-neutral-800 text-left text-[15px] font-medium rounded px-1 py-1 tabular-nums focus:outline-none focus:ring-1 focus:ring-iosBlue ${b.paid ? 'text-neutral-500' : 'text-white'}"
-                  aria-label="Amount for ${escapeHtml(b.name)}"
-                />
-                <button
-                  type="button"
-                  data-action="toggle-cc"
-                  data-id="${b.id}"
-                  class="p-2 rounded-lg transition ${b.cc ? 'text-white opacity-75' : 'text-neutral-600 hover:text-neutral-400'}"
-                  title="Toggle credit card"
-                  aria-label="Toggle credit card for ${escapeHtml(b.name)}"
-                >
-                  ${renderCardSvg(!!b.cc)}
-                </button>
-              `}
             </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
 
       function renderForecast() {
@@ -1545,12 +1426,7 @@
 
           const netDelta = r.effectiveDelta + r.adjSum;
           return `
-            <button
-              type="button"
-              data-action="open-forecast"
-              data-id="${r.id}"
-              class="w-full px-4 py-5 flex items-center justify-between gap-3.5 text-left hover:bg-neutral-800/35 transition"
-            >
+            <button type="button" data-action="open-forecast" data-id="${r.id}" class="w-full px-4 py-5 flex items-center justify-between gap-3.5 text-left hover:bg-neutral-800/35 transition">
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2">
                   <span class="font-semibold text-[15px] text-white w-8">${escapeHtml(r.month)}</span>
@@ -1581,12 +1457,7 @@
                   Add locked-in installment loans like an auto loan or mortgage to track total balances, remaining interest, and calculated payoff dates.
                 </p>
               </div>
-              <button
-                type="button"
-                data-action="open-quick-add"
-                data-modal-tab="newdebt"
-                class="bg-iosBlue hover:bg-blue-500 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition"
-              >
+              <button type="button" data-action="open-quick-add" data-modal-tab="newdebt" class="bg-iosBlue hover:bg-blue-500 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition">
                 + Add Debt
               </button>
             </div>
@@ -1600,12 +1471,23 @@
         document.getElementById('debtTotalBalance').textContent = '$' + fmt(Math.round(totalBal));
         document.getElementById('debtTotalMonthly').textContent = '$' + fmtSmart(totalMo);
 
+        const recurringBills = state.bills.filter(b => !b.adHoc);
+
         container.innerHTML = state.debts.map(d => {
           const proj = calcDebtProjection(d.balance, d.apr, d.monthlyPayment);
           const isConfirmingDelete = pendingDeleteDebtId === d.id;
+          const optionsHtml = [
+            `<option value="">None (manual only)</option>`,
+            ...recurringBills.map(b => {
+              const selected = d.linkedBillId === b.id ? 'selected' : '';
+              const label = `${b.emoji ? b.emoji + ' ' : ''}${b.name} ($${fmtSmart(b.amount)})`;
+              return `<option value="${escapeHtml(b.id)}" ${selected}>${escapeHtml(label)}</option>`;
+            })
+          ].join('');
+
           return `
-            <div class="ios-card p-4 pb-6 border border-neutral-900/80 space-y-4">
-              <div class="flex flex-col items-start justify-between gap-4 pb-2">
+            <div class="ios-card p-4 pb-5 border border-neutral-900/80 space-y-4">
+              <div class="flex flex-col items-start justify-between gap-4 pb-1">
                 <div class="min-w-0 w-full flex justify-between gap-4 p-2 pl-3 rounded-lg bg-white/5">
                   <input
                     type="text"
@@ -1642,6 +1524,13 @@
                   <label class="block text-xs text-neutral-400 mb-1 ml-1">Monthly ($)</label>
                   <input type="number" step="0.01" value="${d.monthlyPayment}" data-action="edit-debt" data-field="monthlyPayment" data-id="${d.id}" class="w-full bg-neutral-900 border border-neutral-800 rounded-lg px-2 py-2 text-sm text-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
                 </div>
+              </div>
+
+              <div>
+                <label class="block text-xs text-neutral-400 mb-1 ml-1">Linked Expense (auto-adjusts principal on check)</label>
+                <select data-action="edit-debt-link" data-id="${d.id}" class="w-full bg-neutral-900 border border-neutral-800 rounded-lg px-2.5 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-iosBlue">
+                  ${optionsHtml}
+                </select>
               </div>
 
               ${isConfirmingDelete ? `
@@ -1712,12 +1601,7 @@
           return;
         }
         listEl.innerHTML = [...hist].reverse().map(h => `
-          <button
-            type="button"
-            data-action="open-history"
-            data-id="${h.id}"
-            class="w-full ios-card p-3.5 border border-neutral-900/80 flex items-center justify-between text-left hover:bg-neutral-800/40 transition"
-          >
+          <button type="button" data-action="open-history" data-id="${h.id}" class="w-full ios-card p-3.5 border border-neutral-900/80 flex items-center justify-between text-left hover:bg-neutral-800/40 transition">
             <div>
               <div class="font-semibold text-[15px] text-white">${escapeHtml(h.label)}</div>
               <div class="text-xs text-neutral-400 tabular-nums">Bills: $${fmt(Math.round(h.bills || 0))} &bull; Card: $${fmt(Math.round(h.ccTotal || 0))}</div>
@@ -1750,6 +1634,19 @@
         ).join('');
       }
 
+      function populateNewDebtBillSelect() {
+        const select = document.getElementById('newDebtLinkedBill');
+        if (!select) return;
+        const recurringBills = state.bills.filter(b => !b.adHoc);
+        select.innerHTML = [
+          `<option value="">None (manual only)</option>`,
+          ...recurringBills.map(b => {
+            const label = `${b.emoji ? b.emoji + ' ' : ''}${b.name} ($${fmtSmart(b.amount)})`;
+            return `<option value="${escapeHtml(b.id)}">${escapeHtml(label)}</option>`;
+          })
+        ].join('');
+      }
+
       function switchTab(tab) {
         document.querySelectorAll('.nav-tab').forEach(b => {
           const active = b.dataset.tab === tab;
@@ -1767,7 +1664,7 @@
             const title = section.querySelector('.page-title');
             if (title) {
               title.classList.remove('title-fade-in');
-              void title.offsetWidth; // force reflow so the animation restarts
+              void title.offsetWidth;
               title.classList.add('title-fade-in');
             }
           }
@@ -1804,6 +1701,7 @@
 
       function openQuickAdd(tab = 'expense') {
         populateDebtSelect();
+        populateNewDebtBillSelect();
         switchQuickAddTab(tab);
         document.getElementById('quickAddModal').classList.remove('hidden');
       }
@@ -2002,7 +1900,8 @@
             paid: false,
             adHoc: isAdHoc,
             tag,
-            freq: ''
+            freq: '',
+            lastAppliedPrincipal: null
           });
           saveState();
           renderAll();
@@ -2032,8 +1931,16 @@
           const balance = Math.max(0, parseFloat(document.getElementById('newDebtBalance').value) || 0);
           const apr = Math.max(0, parseFloat(document.getElementById('newDebtApr').value) || 0);
           const monthlyPayment = Math.max(0, parseFloat(document.getElementById('newDebtMonthly').value) || 0);
+          const linkedBillId = document.getElementById('newDebtLinkedBill').value || null;
           if (!name || balance <= 0 || monthlyPayment <= 0) return;
-          state.debts.push({ id: 'd_' + Date.now(), name, balance, apr, monthlyPayment });
+
+          if (linkedBillId) {
+            state.debts.forEach(d => {
+              if (d.linkedBillId === linkedBillId) d.linkedBillId = null;
+            });
+          }
+
+          state.debts.push({ id: 'd_' + Date.now(), name, balance, apr, monthlyPayment, linkedBillId });
           saveState();
           renderAll();
           e.target.reset();
@@ -2057,8 +1964,7 @@
           if (action === 'open-quick-add') {
             openQuickAdd(btn.dataset.modalTab || 'expense');
           } else if (action === 'toggle-paid') {
-            const item = state.bills.find(b => b.id === id);
-            if (item) { item.paid = !item.paid; saveState(); renderAll(); }
+            toggleBillPaidWithDebtSync(id);
           } else if (action === 'toggle-cc') {
             const item = state.bills.find(b => b.id === id);
             if (item) { item.cc = !item.cc; saveState(); renderAll(); }
@@ -2135,6 +2041,22 @@
               saveState();
               populateDebtSelect();
             }
+          } else if (action === 'edit-debt-link') {
+            const debt = state.debts.find(d => d.id === el.dataset.id);
+            if (debt) {
+              const nextBillId = el.value || null;
+              if (nextBillId) {
+                state.debts.forEach(other => {
+                  if (other.id !== debt.id && other.linkedBillId === nextBillId) {
+                    other.linkedBillId = null;
+                  }
+                });
+              }
+              debt.linkedBillId = nextBillId;
+              saveState();
+              renderAll();
+              showToast(nextBillId ? `Linked ${debt.name}` : `Unlinked ${debt.name}`, 'check');
+            }
           } else if (action === 'toggle-adj' && activeForecastId) {
             const m = state.forecastMonths.find(x => x.id === activeForecastId);
             const adj = m && (m.adjustments || []).find(a => a.id === el.dataset.adjId);
@@ -2179,7 +2101,11 @@
         });
         document.getElementById('confirmDeleteExpenseBtn').addEventListener('click', () => {
           if (!activeEditExpenseId) return;
-          state.bills = state.bills.filter(b => b.id !== activeEditExpenseId);
+          const deletedId = activeEditExpenseId;
+          state.bills = state.bills.filter(b => b.id !== deletedId);
+          state.debts.forEach(d => {
+            if (d.linkedBillId === deletedId) d.linkedBillId = null;
+          });
           activeEditExpenseId = null;
           saveState();
           renderAll();
@@ -2265,7 +2191,7 @@
           if (shouldReset) {
             state.bills = state.bills
               .filter(b => !b.adHoc)
-              .map(b => ({ ...b, paid: false }));
+              .map(b => ({ ...b, paid: false, lastAppliedPrincipal: null }));
           }
           state.activeMonth = getCurrentMonthKey();
           state.dismissedRolloverMonth = null;
