@@ -11,14 +11,14 @@
   <title>Finance Planner</title>
 
     <!-- Inline SVG Favicon (desktop & modern browsers) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%2330D158'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='28' y='44' width='124' height='74' rx='10'/%3E%3Cpath d='M28 118v8a10 10 0 0 0 10 10h104a10 10 0 0 0 10-10v-8'/%3E%3Cpath d='M28 106v8a10 10 0 0 0 10 10h104a10 10 0 0 0 10-10v-8'/%3E%3Cpath d='M44 60a10 10 0 0 0 10-10h72a10 10 0 0 0 10 10v42a10 10 0 0 0-10 10H54a10 10 0 0 0-10-10Z'/%3E%3Ccircle cx='90' cy='81' r='21'/%3E%3Cpath d='M90 67v28M97 74c0-3.5-3.1-5.5-7-5.5s-7 2-7 5.5 3.1 4.5 7 5.5 7 2 7 6-3.1 6-7 6-7-2.2-7-6'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%2334ca59'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='28' y='44' width='124' height='74' rx='10'/%3E%3Cpath d='M28 118v8a10 10 0 0 0 10 10h104a10 10 0 0 0 10-10v-8'/%3E%3Cpath d='M28 106v8a10 10 0 0 0 10 10h104a10 10 0 0 0 10-10v-8'/%3E%3Cpath d='M44 60a10 10 0 0 0 10-10h72a10 10 0 0 0 10 10v42a10 10 0 0 0-10 10H54a10 10 0 0 0-10-10Z'/%3E%3Ccircle cx='90' cy='81' r='21'/%3E%3Cpath d='M90 67v28M97 74c0-3.5-3.1-5.5-7-5.5s-7 2-7 5.5 3.1 4.5 7 5.5 7 2 7 6-3.1 6-7 6-7-2.2-7-6'/%3E%3C/g%3E%3C/svg%3E" />
 
   <!-- Auto-generates a 180x180 PNG apple-touch-icon for iOS Home Screen (no extra files needed) -->
   <script>
     (function () {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
-        <rect width="180" height="180" fill="#30D158"/>
-        <g fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="180" height="180" fill="#34ca59"/>
+        <g fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
           <rect x="28" y="44" width="124" height="74" rx="10"/>
           <path d="M28 118v8a10 10 0 0 0 10 10h104a10 10 0 0 0 10-10v-8"/>
           <path d="M28 106v8a10 10 0 0 0 10 10h104a10 10 0 0 0 10-10v-8"/>
@@ -389,7 +389,7 @@
   </div>
 
   <!-- Main Mobile-First Container -->
-  <div class="max-w-md mx-auto px-3.5 pt-8">
+  <div class="max-w-md mx-auto px-3.5 pt-6">
 
     <!-- ========================================== -->
     <!-- TAB 1: EXPENSES (Cash Flow)                -->
@@ -397,11 +397,11 @@
     <section id="view-cashflow" class="space-y-5">
       
       <!-- Page-Specific Header -->
-      <header class="space-y-5 pb-1">
+      <header class="space-y-5 pb-0.5">
         <div class="page-header flex items-end">
           <div>
-            <h1 class="page-title font-bold tracking-tight flex items-start gap-2">
-              <span class="text-2xl pt-px">💸</span>
+            <h1 class="page-title flex items-end font-bold tracking-tight flex items-start gap-2">
+              <span class="text-2xl">💸</span>
               <span class="fade-in-right">Expenses</span>
             </h1>
             <p class="fade-in-slow text-sm text-neutral-500 mt-0.5">My income's outcome</p>
@@ -605,9 +605,9 @@
     <!-- TAB 2: FORECAST                            -->
     <!-- ========================================== -->
     <section id="view-forecast" class="hidden space-y-5 pb-4">
-      <header class="page-header pb-1">
+      <header class="page-header pb-0.5">
         <div>
-          <h1 class="page-title font-bold tracking-tight flex items-center gap-2">
+          <h1 class="page-title flex items-end font-bold tracking-tight flex items-center gap-2">
             <span class="text-2xl">🗓️</span>
             <span class="fade-in-right">Forecast</span>
           </h1>
@@ -652,9 +652,9 @@
     <!-- TAB 3: DEBT (Installment Loans Only)       -->
     <!-- ========================================== -->
     <section id="view-debt" class="hidden space-y-5">
-      <header class="page-header pb-1">
+      <header class="page-header pb-0.5">
         <div>
-          <h1 class="page-title font-bold tracking-tight flex items-center gap-2">
+          <h1 class="page-title flex items-end font-bold tracking-tight flex items-center gap-2">
             <span class="text-2xl mt-0.5">🪨</span>
             <span class="fade-in-right">Debt</span>
           </h1>
@@ -691,9 +691,9 @@
     <!-- TAB 4: HISTORY & BACKUP                    -->
     <!-- ========================================== -->
     <section id="view-history" class="hidden space-y-4">
-      <header class="page-header pb-1">
+      <header class="page-header pb-0.5">
         <div>
-          <h1 class="page-title font-bold tracking-tight flex items-center gap-2">
+          <h1 class="page-title flex items-end font-bold tracking-tight flex items-center gap-2">
             <span class="text-2xl mt-0.5">🧾</span>
             <span class="fade-in-right">History</span>
           </h1>
@@ -728,17 +728,18 @@
           <div id="historyList" class="space-y-2"></div>
         </div>
 
-        <div class="ios-card p-4 border border-neutral-800/80 space-y-4">
+        <div id="importConfirmBar" class="hidden fade-in bg-neutral-900 border border-iosOrange/50 rounded-xl p-4 space-y-2 text-sm">
+          <div id="importConfirmText" class="text-neutral-200">Overwrite current data with backup?</div>
+          <div class="flex items-center justify-end gap-2">
+            <button id="cancelImportBtn" type="button" class="text-neutral-400 hover:text-white px-2.5 py-1">Cancel</button>
+            <button id="confirmImportBtn" type="button" class="bg-iosOrange text-black font-semibold px-3 py-1 rounded-lg">Restore</button>
+          </div>
+        </div>
+
+        <div class="ios-card p-4 border border-neutral-800/80 space-y-3">
           <div>
             <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Local Backup (Cloud Drive / Files)</div>
-            <p class="text-sm text-neutral-500 mt-0.5">Export a JSON backup or restore one on another device.</p>
-          </div>
-          <div id="importConfirmBar" class="hidden bg-neutral-900 border border-iosOrange/50 rounded-xl p-3 space-y-2 text-sm">
-            <div id="importConfirmText" class="text-neutral-200">Overwrite current data with backup?</div>
-            <div class="flex items-center justify-end gap-2">
-              <button id="cancelImportBtn" type="button" class="text-neutral-400 hover:text-white px-2.5 py-1">Cancel</button>
-              <button id="confirmImportBtn" type="button" class="bg-iosOrange text-black font-semibold px-3 py-1 rounded-lg">Restore</button>
-            </div>
+            <p class="text-sm text-neutral-500 mt-2">Export a JSON backup or restore one on another device.</p>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <button
