@@ -312,6 +312,8 @@
     }
     /* Tracks visible height above the iOS keyboard when supported */
     .modal-backdrop {
+      inset: auto 0 0 0;
+      bottom: auto;
       height: var(--vvh, 100dvh);
     }
     @media (prefers-reduced-motion: reduce) {
@@ -1875,13 +1877,14 @@
       }
 
       document.addEventListener('DOMContentLoaded', () => {
-        const syncViewportHeight = () => {
+        const syncViewportHeight = window.__syncViewportHeight = () => {
           const vv = window.visualViewport;
           const h = vv ? vv.height : window.innerHeight;
           const offsetTop = vv ? vv.offsetTop : 0;
           document.documentElement.style.setProperty('--vvh', `${Math.round(h)}px`);
           document.querySelectorAll('.modal-backdrop').forEach(modal => {
             modal.style.top = `${Math.round(offsetTop)}px`;
+            modal.style.bottom = 'auto';
           });
         };
         syncViewportHeight();
@@ -1889,12 +1892,6 @@
           window.visualViewport.addEventListener('resize', syncViewportHeight);
           window.visualViewport.addEventListener('scroll', syncViewportHeight);
         }
-        // document.addEventListener('focusin', e => {
-        //   const sheet = e.target.closest('.sheet-animate');
-        //   if (sheet && e.target.matches('input, select, textarea')) {
-        //     setTimeout(() => e.target.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 120);
-        //   }
-        // });
 
         document.querySelectorAll('.nav-tab').forEach(btn => {
           btn.addEventListener('click', () => switchTab(btn.dataset.tab));
