@@ -11,13 +11,13 @@
   <title>Finance Planner</title>
 
     <!-- Inline SVG Favicon (desktop & modern browsers) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%2334ca59'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='28' y='44' width='124' height='74' rx='10'/%3E%3Cpath d='M28 118v8a10 10 0 0 0 10 10h104a10 10 0 0 0 10-10v-8'/%3E%3Cpath d='M28 106v8a10 10 0 0 0 10 10h104a10 10 0 0 0 10-10v-8'/%3E%3Cpath d='M44 60a10 10 0 0 0 10-10h72a10 10 0 0 0 10 10v42a10 10 0 0 0-10 10H54a10 10 0 0 0-10-10Z'/%3E%3Ccircle cx='90' cy='81' r='21'/%3E%3Cpath d='M90 67v28M97 74c0-3.5-3.1-5.5-7-5.5s-7 2-7 5.5 3.1 4.5 7 5.5 7 2 7 6-3.1 6-7 6-7-2.2-7-6'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%2332BA54'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='28' y='44' width='124' height='74' rx='10'/%3E%3Cpath d='M28 118v8a10 10 0 0 0 10 10h104a10 10 0 0 0 10-10v-8'/%3E%3Cpath d='M28 106v8a10 10 0 0 0 10 10h104a10 10 0 0 0 10-10v-8'/%3E%3Cpath d='M44 60a10 10 0 0 0 10-10h72a10 10 0 0 0 10 10v42a10 10 0 0 0-10 10H54a10 10 0 0 0-10-10Z'/%3E%3Ccircle cx='90' cy='81' r='21'/%3E%3Cpath d='M90 67v28M97 74c0-3.5-3.1-5.5-7-5.5s-7 2-7 5.5 3.1 4.5 7 5.5 7 2 7 6-3.1 6-7 6-7-2.2-7-6'/%3E%3C/g%3E%3C/svg%3E" />
 
   <!-- Auto-generates a 180x180 PNG apple-touch-icon for iOS Home Screen (no extra files needed) -->
   <script>
     (function () {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
-        <rect width="180" height="180" fill="#34ca59"/>
+        <rect width="180" height="180" fill="#32BA54"/>
         <g fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
           <rect x="28" y="44" width="124" height="74" rx="10"/>
           <path d="M28 118v8a10 10 0 0 0 10 10h104a10 10 0 0 0 10-10v-8"/>
@@ -83,7 +83,7 @@
       padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
     }
     .ios-card {
-      background-color: #1C1C1E;
+      background-color: #131314;
       border-radius: 16px;
     }
 
@@ -389,7 +389,7 @@
   </div>
 
   <!-- Main Mobile-First Container -->
-  <div class="max-w-md mx-auto px-3.5 pt-6">
+  <div class="max-w-md mx-auto px-3 pt-5">
 
     <!-- ========================================== -->
     <!-- TAB 1: EXPENSES (Cash Flow)                -->
@@ -397,7 +397,7 @@
     <section id="view-cashflow" class="space-y-5">
       
       <!-- Page-Specific Header -->
-      <header class="space-y-5 pb-0.5">
+      <header class="space-y-5">
         <div class="page-header flex items-end">
           <div>
             <h1 class="page-title flex items-end font-bold tracking-tight flex items-start gap-2">
@@ -448,7 +448,7 @@
 
       <div class="fade-in-down space-y-5">
         <!-- FIRST HALF -->
-        <div id="firstHalfCard" class="ios-card border border-neutral-800/80 overflow-hidden">
+        <div id="firstHalfCard" class="ios-card border border-neutral-900/80 overflow-hidden">
           <div class="half-header">
             <div class="half-header-top">
               <button
@@ -495,7 +495,7 @@
         </div>
 
         <!-- SECOND HALF -->
-        <div id="secondHalfCard" class="ios-card border border-neutral-800/80 overflow-hidden">
+        <div id="secondHalfCard" class="ios-card border border-neutral-900/80 overflow-hidden">
           <div class="half-header">
             <div class="half-header-top">
               <button
@@ -542,7 +542,7 @@
         </div>
 
         <!-- Editable Bi-Monthly Paycheck Bar (Expenses ONLY) -->
-        <div class="ios-card pl-4 pr-3.5 py-3 flex items-center justify-between gap-3 border border-neutral-800/80">
+        <div class="ios-card pl-4 pr-3.5 py-3 flex items-center justify-between gap-3 border border-neutral-900/80">
           <span class="text-md text-white whitespace-nowrap">Paycheck</span>
           <div class="grid grid-cols-2 gap-3 flex-shrink-0">
             <label class="flex items-center gap-1.5">
@@ -573,7 +573,7 @@
         </div>
 
         <!-- First-Run Empty State -->
-        <div id="cashflowEmptyState" class="hidden ios-card p-6 pb-8 border border-neutral-800/80 text-center space-y-4">
+        <div id="cashflowEmptyState" class="hidden ios-card p-6 pb-8 border border-neutral-900/80 text-center space-y-4">
           <div class="text-3xl">✨</div>
           <div>
             <h2 class="text-lg font-bold text-white">Track your Expenses</h2>
@@ -616,7 +616,7 @@
       </header>
 
       <div class="fade-in-down space-y-5">
-        <div class="ios-card flex justify-between gap-4 p-4 pr-5 border border-neutral-800/80">
+        <div class="ios-card flex justify-between gap-4 p-4 pr-5 border border-neutral-900/80">
           <div class="flex flex-col justify-start items-start">
             <label class="block text-xs text-neutral-400 mb-1">EOY Savings</label>
             <span id="forecastYearEndLabel" class="text-xl font-medium text-white leading-snug tabular-nums">$0</span>
@@ -638,7 +638,7 @@
           <p class="text-sm text-neutral-400 leading-5">Enter your current savings and expected monthly contribution. Tap any month below to add one-off events like a vacation, new tires, or a bonus.</p>
         </div>
 
-        <div class="ios-card border border-neutral-800/80 overflow-hidden">
+        <div class="ios-card border border-neutral-900/80 overflow-hidden">
           <div class="px-4 py-3 border-b border-[#2C2C2E] flex items-center justify-between">
             <span id="forecastYearHeader" class="text-sm font-semibold uppercase tracking-wider text-neutral-400">2027</span>
             <span class="text-xs text-neutral-500">Tap a month to adjust</span>
@@ -652,7 +652,7 @@
     <!-- TAB 3: DEBT (Installment Loans Only)       -->
     <!-- ========================================== -->
     <section id="view-debt" class="hidden space-y-5">
-      <header class="page-header pb-0.5">
+      <header class="page-header">
         <div>
           <h1 class="page-title flex items-end font-bold tracking-tight flex items-center gap-2">
             <span class="text-2xl mt-0.5">🪨</span>
@@ -671,7 +671,7 @@
 
       <div class="fade-in-down space-y-5">
 
-        <div id="debtSummaryCard" class="hidden ios-card p-4 border border-neutral-800/80 grid grid-cols-2 gap-3">
+        <div id="debtSummaryCard" class="hidden ios-card p-4 border border-neutral-900/80 grid grid-cols-2 gap-3">
           <div>
             <div class="text-[13px] text-neutral-400 -mt-px">Total Balance</div>
             <div id="debtTotalBalance" class="text-xl font-semibold text-white tabular-nums mt-1.5">$0</div>
@@ -691,7 +691,7 @@
     <!-- TAB 4: HISTORY & BACKUP                    -->
     <!-- ========================================== -->
     <section id="view-history" class="hidden space-y-4">
-      <header class="page-header pb-0.5">
+      <header class="page-header">
         <div>
           <h1 class="page-title flex items-end font-bold tracking-tight flex items-center gap-2">
             <span class="text-2xl mt-0.5">🧾</span>
@@ -709,13 +709,13 @@
       </header>
 
       <div class="fade-in-down space-y-5">
-        <div class="ios-card p-4 border border-neutral-800/80 space-y-1.5">
+        <div class="ios-card p-4 border border-neutral-900/80 space-y-1.5">
           <div class="text-xs uppercase tracking-wider text-neutral-400 font-semibold">Average Monthly Expenses</div>
           <div id="avgMonthlyExpensesText" class="text-[1.75rem] leading-tight font-bold text-white tabular-nums">$0</div>
           <p id="avgMonthlySubtext" class="text-sm text-neutral-400">Save your first monthly snapshot to start tracking averages.</p>
         </div>
 
-        <div class="ios-card p-4 border border-neutral-800/80 space-y-2.5">
+        <div class="ios-card p-4 border border-neutral-900/80 space-y-2.5">
           <div class="flex items-center justify-between">
             <div class="text-xs uppercase tracking-wider text-neutral-400 font-semibold">Extra Spending</div>
             <span class="text-xs text-neutral-500">Ad-hoc habits</span>
@@ -736,7 +736,7 @@
           </div>
         </div>
 
-        <div class="ios-card p-4 border border-neutral-800/80 space-y-3">
+        <div class="ios-card p-4 border border-neutral-900/80 space-y-3">
           <div>
             <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Local Backup (Cloud Drive / Files)</div>
             <p class="text-sm text-neutral-500 mt-2">Export a JSON backup or restore one on another device.</p>
@@ -1573,7 +1573,7 @@
         if (!state.debts.length) {
           summaryCard.classList.add('hidden');
           container.innerHTML = `
-            <div class="ios-card p-6 pb-8 text-center border border-neutral-800/80 space-y-4">
+            <div class="ios-card p-6 pb-8 text-center border border-neutral-900/80 space-y-4">
               <div class="text-3xl">🏦</div>
               <div>
                 <h2 class="text-lg font-bold text-white">Track your debt</h2>
@@ -1604,7 +1604,7 @@
           const proj = calcDebtProjection(d.balance, d.apr, d.monthlyPayment);
           const isConfirmingDelete = pendingDeleteDebtId === d.id;
           return `
-            <div class="ios-card p-4 pb-6 border border-neutral-800/80 space-y-4">
+            <div class="ios-card p-4 pb-6 border border-neutral-900/80 space-y-4">
               <div class="flex flex-col items-start justify-between gap-4 pb-2">
                 <div class="min-w-0 w-full flex justify-between gap-4 p-2 pl-3 rounded-lg bg-white/5">
                   <input
@@ -1704,7 +1704,7 @@
         const listEl = document.getElementById('historyList');
         if (!hist.length) {
           listEl.innerHTML = `
-            <div class="ios-card p-5 text-center border border-neutral-800/80 space-y-2">
+            <div class="ios-card p-5 text-center border border-neutral-900/80 space-y-2">
               <div class="text-2xl">🗂️</div>
               <div class="text-sm text-neutral-400">No monthly snapshots saved yet. Tap <strong>Save Snapshot</strong> at the end of a month to archive it here.</div>
             </div>
@@ -1716,7 +1716,7 @@
             type="button"
             data-action="open-history"
             data-id="${h.id}"
-            class="w-full ios-card p-3.5 border border-neutral-800/80 flex items-center justify-between text-left hover:bg-neutral-800/40 transition"
+            class="w-full ios-card p-3.5 border border-neutral-900/80 flex items-center justify-between text-left hover:bg-neutral-800/40 transition"
           >
             <div>
               <div class="font-semibold text-[15px] text-white">${escapeHtml(h.label)}</div>
