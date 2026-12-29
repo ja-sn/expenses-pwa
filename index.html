@@ -6,9 +6,9 @@
   <!-- Full-screen iOS PWA Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Expense Tracker" />
+  <meta name="apple-mobile-web-app-title" content="Finance Planner" />
   <meta name="theme-color" content="#000000" />
-  <title>Expense Tracker</title>
+  <title>Finance Planner</title>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1652,7 +1652,7 @@
         const allTags = Array.from(new Set([...Object.keys(currentTags), ...Object.keys(tagTotalsHist)]));
 
         if (!allTags.length) {
-          extraEl.innerHTML = `<div class="text-neutral-500 text-xs leading-relaxed">No extra/ad-hoc spending tagged yet. Use the <strong>+</strong> button and pick <em>One-Off / Extra</em> to track habits like fast food or coffee.</div>`;
+          extraEl.innerHTML = `<div class="text-neutral-500 text-sm leading-5">No extra/ad-hoc spending tagged yet. Use the <strong>+</strong> button and pick <em>One-Off / Extra</em> to track habits like fast food or coffee.</div>`;
         } else {
           extraEl.innerHTML = allTags.map(tag => {
             const cur = currentTags[tag] || 0;
