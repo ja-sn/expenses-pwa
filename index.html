@@ -266,11 +266,11 @@
     @keyframes FadeInUp {
       0% {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translateY(10px);
       }
       10% {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translateY(10px);
       }
       100% {
         opacity: 1;
@@ -282,11 +282,11 @@
     }
     @keyframes FadeInDown {
       0% {
-        opacity: 0;
+        opacity: 0.5;
         transform: translateY(-10px);
       }
-      20% {
-        opacity: 0;
+      5% {
+        opacity: 0.5;
         transform: translateY(-10px);
       }
       100% {
@@ -295,7 +295,7 @@
       }
     }
     .fade-in-down {
-      animation: FadeInDown 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: FadeInDown 1s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     @media (prefers-reduced-motion: reduce) {
       .title-fade-in {
@@ -396,7 +396,7 @@
         </div>
       </div>
 
-      <div class="fade-in-up space-y-5">
+      <div class="fade-in-down space-y-5">
         <!-- FIRST HALF -->
         <div id="firstHalfCard" class="ios-card border border-neutral-800/80 overflow-hidden">
           <div class="half-header">
@@ -562,7 +562,7 @@
         </div>
       </header>
 
-      <div class="fade-in-up space-y-5">
+      <div class="fade-in-down space-y-5">
         <div class="ios-card flex justify-between gap-4 p-4 pr-5 border border-neutral-800/80">
           <div class="flex flex-col justify-start items-start">
             <label class="block text-xs text-neutral-400 mb-1 ml-1">EOY Savings</label>
@@ -616,7 +616,7 @@
         </button>
       </header>
 
-      <div class="fade-in-up space-y-5">
+      <div class="fade-in-down space-y-5">
 
         <div id="debtSummaryCard" class="hidden ios-card p-4 border border-neutral-800/80 grid grid-cols-2 gap-3">
           <div>
@@ -655,7 +655,7 @@
         </button>
       </header>
 
-      <div class="fade-in-up space-y-5">
+      <div class="fade-in-down space-y-5">
         <div class="ios-card p-4 border border-neutral-800/80 space-y-1.5">
           <div class="text-xs uppercase tracking-wider text-neutral-400 font-semibold">Average Monthly Expenses</div>
           <div id="avgMonthlyExpensesText" class="text-[1.75rem] leading-tight font-bold text-white tabular-nums">$0</div>
