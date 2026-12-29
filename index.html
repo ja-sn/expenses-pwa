@@ -297,6 +297,23 @@
     .fade-in-down {
       animation: FadeInDown 1s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+    @keyframes toastFadeOut {
+      from {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+    }
+    .toast-fade-out {
+      animation: toastFadeOut 0.25s cubic-bezier(0.32, 0, 0.67, 0) both;
+    }
+    /* Tracks visible height above the iOS keyboard when supported */
+    .modal-backdrop {
+      height: var(--vvh, 100dvh);
+    }
     @media (prefers-reduced-motion: reduce) {
       .title-fade-in {
         animation: none;
@@ -308,6 +325,9 @@
         animation: none;
       }
       .fade-in-up {
+        animation: none;
+      }
+      .toast-fade-out {
         animation: none;
       }
     }
@@ -774,7 +794,7 @@
   <!-- ========================================== -->
   <!-- MODAL 1: UNIVERSAL '+' QUICK-ADD SHEET     -->
   <!-- ========================================== -->
-  <div id="quickAddModal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/25 backdrop-blur">
+  <div id="quickAddModal" class="hidden fixed inset-0 modal-backdrop z-50 flex items-end justify-center bg-black/25 backdrop-blur">
     <div class="w-full max-w-md bg-iosCard rounded-3xl border-t border-neutral-700 p-5 pb-8 sheet-animate space-y-4 max-h-[90vh] overflow-y-auto">
       <button type="button" aria-label="Close modal" class="sheet-handle w-full flex justify-center pt-2 -mt-2 cursor-pointer">
         <span class="w-10 h-1 bg-neutral-600 rounded-full"></span>
@@ -902,7 +922,7 @@
   <!-- ========================================== -->
   <!-- MODAL 2: EDIT EXPENSE BOTTOM SHEET         -->
   <!-- ========================================== -->
-  <div id="editExpenseModal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm">
+  <div id="editExpenseModal" class="hidden fixed inset-0 modal-backdrop z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm">
     <div class="w-full max-w-md bg-iosCard rounded-3xl border-t border-neutral-700 p-5 pb-8 sheet-animate space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="w-10 h-1 bg-neutral-600 rounded-full mx-auto"></div>
       <div class="flex items-center justify-between">
@@ -978,7 +998,7 @@
   <!-- ========================================== -->
   <!-- MODAL 3: FORECAST MONTH EDITOR SHEET       -->
   <!-- ========================================== -->
-  <div id="forecastModal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm">
+  <div id="forecastModal" class="hidden fixed inset-0 modal-backdrop z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm">
     <div class="w-full max-w-md bg-iosCard rounded-3xl border-t border-neutral-700 p-5 pb-8 sheet-animate space-y-4 max-h-[88vh] overflow-y-auto">
       <div class="w-10 h-1 bg-neutral-600 rounded-full mx-auto"></div>
       <div class="flex items-center justify-between">
@@ -1015,7 +1035,7 @@
   <!-- ========================================== -->
   <!-- MODAL 4: CLOSE OUT MONTH / SAVE SNAPSHOT   -->
   <!-- ========================================== -->
-  <div id="closeMonthModal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm">
+  <div id="closeMonthModal" class="hidden fixed inset-0 modal-backdrop z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm">
     <div class="w-full max-w-md bg-iosCard rounded-3xl border-t border-neutral-700 p-5 pb-8 sheet-animate space-y-4">
       <div class="w-10 h-1 bg-neutral-600 rounded-full mx-auto"></div>
       <div class="flex items-center justify-between">
@@ -1048,7 +1068,7 @@
   <!-- ========================================== -->
   <!-- MODAL 5: HISTORY MONTH DRILL-DOWN          -->
   <!-- ========================================== -->
-  <div id="historyModal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm">
+  <div id="historyModal" class="hidden fixed inset-0 modal-backdrop z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm">
     <div class="w-full max-w-md bg-iosCard rounded-3xl border-t border-neutral-700 p-5 pb-8 sheet-animate space-y-3.5 max-h-[88vh] overflow-y-auto">
       <div class="w-10 h-1 bg-neutral-600 rounded-full mx-auto"></div>
       <div class="flex items-center justify-between">
@@ -1215,6 +1235,7 @@
 
       function showToast(text, kind = 'check') {
         const el = document.getElementById('toast');
+        const pill = el.querySelector('.fade-in-down');
         const iconEl = document.getElementById('toastIcon');
         document.getElementById('toastText').textContent = text;
         const icons = {
@@ -1223,9 +1244,28 @@
           trash: '<svg class="w-4 h-4 text-iosRed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path></svg>'
         };
         iconEl.innerHTML = icons[kind] || icons.check;
+
+        clearTimeout(window.__toastFadeTimer);
+        clearTimeout(window.__toastHideTimer);
+
         el.classList.remove('hidden');
-        clearTimeout(window.__toastTimer);
-        window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+        if (pill) {
+          pill.classList.remove('toast-fade-out', 'fade-in-down');
+          void pill.offsetWidth; // restart enter animation
+          pill.classList.add('fade-in-down');
+        }
+
+        window.__toastFadeTimer = setTimeout(() => {
+          if (pill) {
+            pill.classList.remove('fade-in-down');
+            pill.classList.add('toast-fade-out');
+          }
+        }, 1950);
+
+        window.__toastHideTimer = setTimeout(() => {
+          el.classList.add('hidden');
+          if (pill) pill.classList.remove('toast-fade-out');
+        }, 2200);
       }
 
       function calcCashFlow() {
@@ -1835,6 +1875,27 @@
       }
 
       document.addEventListener('DOMContentLoaded', () => {
+        const syncViewportHeight = () => {
+          const vv = window.visualViewport;
+          const h = vv ? vv.height : window.innerHeight;
+          const offsetTop = vv ? vv.offsetTop : 0;
+          document.documentElement.style.setProperty('--vvh', `${Math.round(h)}px`);
+          document.querySelectorAll('.modal-backdrop').forEach(modal => {
+            modal.style.top = `${Math.round(offsetTop)}px`;
+          });
+        };
+        syncViewportHeight();
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', syncViewportHeight);
+          window.visualViewport.addEventListener('scroll', syncViewportHeight);
+        }
+        document.addEventListener('focusin', e => {
+          const sheet = e.target.closest('.sheet-animate');
+          if (sheet && e.target.matches('input, select, textarea')) {
+            setTimeout(() => e.target.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 120);
+          }
+        });
+
         document.querySelectorAll('.nav-tab').forEach(btn => {
           btn.addEventListener('click', () => switchTab(btn.dataset.tab));
         });
