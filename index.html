@@ -172,7 +172,6 @@
     .half-header {
       display: flex;
       flex-direction: column;
-      gap: 3px;
       width: 100%;
       box-sizing: border-box;
       padding: 14px 16px 16px;
@@ -192,7 +191,7 @@
       flex: 1 1 auto;
     }
     .half-title-group .half-label {
-      font-size: 1.2rem;
+      font-size: 1.4rem;
       font-weight: 400;
       letter-spacing: 2;
       line-height: 1.2;
@@ -333,15 +332,15 @@
       <header class="space-y-5">
         <div class="page-header flex items-end">
           <div class="px-1">
-            <h1 class="page-title flex items-end font-bold tracking-tight flex items-start gap-2">
-              <span class="text-2xl -mt-px">💸</span>
+            <h1 class="page-title flex items-end font-bold tracking-tight flex items-start gap-3">
+              <span class="text-2xl">💸</span>
               <span class="fade-in-right">Expenses</span>
             </h1>
             <p class="fade-in-slow text-sm text-neutral-500 mt-0.5">My income's outcome</p>
           </div>
           <div class="summary-pill fade-in-slow text-right bg-transparent rounded-xl pr-1 pt-2.5 pb-0.5">
             <div class="text-[10px] uppercase tracking-wider text-neutral-400 font-medium pb-0.5">Bills / Save</div>
-            <div class="text-lg font-semibold tabular-nums leading-snug">
+            <div class="text-lg font-semibold tabular-nums leading-snug pr-0.5">
               <span id="headerBillsTotal" class="text-white">$0</span>
               <span class="text-neutral-600 mx-1">/</span>
               <span id="headerLeftTotal" class="text-iosGreen">$0</span>
@@ -386,7 +385,7 @@
               </div>
             </div>
             <div>
-              <div class="flex justify-between items-end px-0.5 h-10">
+              <div class="flex justify-between items-end px-0.5">
                 <span id="firstHalfRemainingBadge" class="remaining-pill pt-0.5 text-[13px] font-medium tabular-nums">$0 left</span>
                 <button type="button" id="reorderFirstHalfBtn" data-action="toggle-reorder" data-half="1" class="text-xs text-neutral-500 hover:text-white bg-neutral-900 border border-neutral-800 px-2.5 py-1.5 rounded-lg transition" title="Toggle manual reorder mode">
                   Reorder
@@ -404,7 +403,7 @@
         <div id="secondHalfCard" class="ios-card border border-neutral-900/80 overflow-hidden">
           <div class="half-header">
             <div class="half-header-top">
-              <button id="toggleSecondHalfBtn" type="button" class="half-title-group flex items-end text-left hover:opacity-90 transition">
+              <button id="toggleSecondHalfBtn" type="button" class="half-title-group flex items-end text-left pb-1 hover:opacity-90 transition">
                 <span class="half-label">Second Half</span>
                 <div id="secondHalfSummary" class="text-[13px] font-medium tabular-nums"></div>
               </button>
@@ -417,9 +416,9 @@
               </div>
             </div>
             <div>
-              <div class="flex justify-between items-end px-0.5 h-10">
+              <div class="flex justify-between items-end px-0.5">
                 <span id="secondHalfRemainingBadge" class="remaining-pill pt-0.5 text-[13px] font-medium tabular-nums">$0 left</span>
-                <button type="button" id="reorderSecondHalfBtn" data-action="toggle-reorder" data-half="2" class="text-xs font-medium text-neutral-400 hover:text-white bg-neutral-900 border border-neutral-800 px-2.5 py-1.5 rounded-lg transition" title="Toggle manual reorder mode">
+                <button type="button" id="reorderSecondHalfBtn" data-action="toggle-reorder" data-half="2" class="text-xs font-medium text-neutral-400 hover:text-white bg-neutral-900 border border-neutral-800 mt-3 px-2.5 py-1.5 rounded-lg transition" title="Toggle manual reorder mode">
                   Reorder
                 </button>
               </div>
@@ -477,8 +476,8 @@
     <section id="view-forecast" class="hidden space-y-5 pb-4">
       <header class="page-header pb-0.5">
         <div class="px-1">
-          <h1 class="page-title flex items-end font-bold tracking-tight flex items-center gap-2">
-            <span class="text-2xl">🗓️</span>
+          <h1 class="page-title flex items-end font-bold tracking-tight flex items-center gap-3">
+            <span class="text-2xl -mt-0.5">🗓️</span>
             <span class="fade-in-right">Forecast</span>
           </h1>
           <p class="fade-in-slow text-sm text-neutral-500 mt-0.5">Rolling 12-month savings projection</p>
@@ -524,8 +523,8 @@
     <section id="view-debt" class="hidden space-y-5">
       <header class="page-header">
         <div class="px-1">
-          <h1 class="page-title flex items-end font-bold tracking-tight flex items-center gap-2">
-            <span class="text-2xl mt-0.5">🪨</span>
+          <h1 class="page-title flex items-end font-bold tracking-tight flex items-center gap-3">
+            <span class="text-3xl scale-90 mt-0.5">🪨</span>
             <span class="fade-in-right">Debt</span>
           </h1>
           <p class="fade-in-slow text-sm text-neutral-500 mt-0.5">Installment loans</p>
@@ -557,7 +556,7 @@
     <section id="view-history" class="hidden space-y-4">
       <header class="page-header">
         <div class="px-1">
-          <h1 class="page-title flex items-end font-bold tracking-tight flex items-center gap-2">
+          <h1 class="page-title flex items-end font-bold tracking-tight flex items-center gap-2.5">
             <span class="text-2xl mt-0.5">🧾</span>
             <span class="fade-in-right">History</span>
           </h1>
@@ -1317,8 +1316,8 @@
 
         badgeEl.textContent = total === 0 ? 'No bills' : (unpaid <= 0 ? '✔︎ All paid' : `$${fmt(Math.round(unpaid))} left`);
         badgeEl.className = total > 0 && unpaid <= 0
-          ? 'remaining-pill bg-iosGreen/15 text-iosGreen px-2 py-0.5 -ml-1.5 mb-px rounded-lg scale-90 tabular-nums'
-          : 'remaining-pill text-neutral-400 mb-0.5 tabular-nums';
+          ? 'remaining-pill bg-iosGreen/15 text-iosGreen mt-1 px-2 py-0.5 -ml-1.5 mb-px rounded-lg scale-90 tabular-nums'
+          : 'remaining-pill text-neutral-500 mt-1 tabular-nums';
 
         barEl.style.width = `${pct}%`;
       }
@@ -1332,8 +1331,8 @@
         if (reorderBtn) {
           reorderBtn.textContent = isReordering ? 'Done' : 'Reorder';
           reorderBtn.className = isReordering
-            ? 'fade-in text-xs font-semibold text-white bg-iosBlue border border-iosBlue w-18 px-4 py-1.5 rounded-md transition'
-            : 'fade-in text-xs font-medium text-neutral-400 hover:text-neutral-300 bg-transparent hover:bg-neutral-800 border border-neutral-700 w-18 px-2 py-1.5 rounded-md transition';
+            ? 'fade-in text-xs font-semibold text-white bg-iosBlue border border-iosBlue w-18 mt-3 mb-0.5 px-4 py-1.5 rounded-md transition'
+            : 'fade-in text-xs font-medium text-neutral-400 hover:text-neutral-300 bg-transparent hover:bg-neutral-800 border border-neutral-700 w-18 mt-3 mb-0.5 px-2 py-1.5 rounded-md transition';
         }
 
         if (!items.length) {
@@ -1366,7 +1365,7 @@
                   <span class="truncate">${escapeHtml(b.name)}</span>
                   ${b.freq ? `<span class="text-xs text-neutral-500 font-normal flex-shrink-0">(${escapeHtml(b.freq)})</span>` : ''}
                 </div>
-                ${linkedDebt ? `<div class="text-[12px] text-iosOrange pb-1 truncate">↑ Linked to ${escapeHtml(linkedDebt.name)}</div>` : ''}
+                ${linkedDebt ? `<div class="text-[12px] text-iosOrange pb-1 truncate">Linked to ${escapeHtml(linkedDebt.name)}</div>` : ''}
                 ${b.adHoc && b.tag ? `<div class="text-xs text-neutral-500 mt-0.5 truncate">${escapeHtml(b.tag)}</div>` : ''}
               </button>
 
