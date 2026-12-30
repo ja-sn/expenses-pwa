@@ -513,13 +513,19 @@
             <span id="forecastYearEndLabel" class="text-xl font-medium text-white leading-snug tabular-nums">$0</span>
           </div>
           <div class="flex text-sm space-x-3.5">
-            <div class="w-20">
-              <label class="block text-xs text-neutral-400 mb-1 ml-1">Start ($)</label>
-              <input id="forecastStartInput" type="number" step="100" placeholder="0" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2 text-white text-md tabular-nums opacity-75 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-iosBlue transition" />
+            <div class="flex flex-col justify-start items-start">
+              <label class="block text-xs text-neutral-400 mb-1">Start Amount</label>
+              <div class="flex items-center gap-1">
+                <span class="text-neutral-400 text-sm">$</span>
+                <input id="forecastStartInput" type="number" step="1" placeholder="0" class="w-20 bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2 text-white text-sm tabular-nums opacity-70 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-iosBlue transition" aria-label="Paycheck 1" />
+              </div>
             </div>
-            <div class="w-20">
-              <label class="block text-xs text-neutral-400 mb-1 ml-1">Monthly ($)</label>
-              <input id="forecastDefaultDeltaInput" type="number" step="50" placeholder="0" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2 text-white text-md tabular-nums opacity-75 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-iosBlue transition" />
+            <div class="flex flex-col justify-start items-start">
+              <label class="block text-xs text-neutral-400 mb-1">Monthly Add</label>
+              <div class="flex items-center gap-1">
+                <span class="text-neutral-400 text-sm">$</span>
+                <input id="forecastDefaultDeltaInput" type="number" step="1" placeholder="0" class="w-20 bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2 text-white text-sm tabular-nums opacity-70 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-iosBlue transition" aria-label="Paycheck 2" />
+              </div>
             </div>
           </div>
         </div>
