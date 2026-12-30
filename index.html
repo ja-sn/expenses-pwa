@@ -333,7 +333,7 @@
         <div class="page-header flex items-end">
           <div class="px-1">
             <h1 class="page-title flex items-end font-bold tracking-tight flex items-start gap-2">
-              <span class="text-2xl -mt-0.5">💸</span>
+              <span class="text-2xl -mt-px">💸</span>
               <span class="fade-in-right">Expenses</span>
             </h1>
             <p class="fade-in-slow text-sm text-neutral-500 mt-0.5">My income's outcome</p>
@@ -1381,7 +1381,7 @@
                     value="${b.amount}"
                     data-action="edit-bill-amount"
                     data-id="${b.id}"
-                    class="w-[4rem] bg-neutral-800/30 hover:bg-neutral-800 focus:bg-neutral-800 text-left text-[15px] font-medium rounded px-1 py-1 tabular-nums focus:outline-none focus:ring-1 focus:ring-iosBlue ${b.paid ? 'text-neutral-500' : 'text-white'}"
+                    class="w-[4rem] bg-neutral-800/30 hover:bg-neutral-800 focus:bg-neutral-800 text-left text-md font-medium rounded px-1 py-1 tabular-nums focus:outline-none focus:ring-1 focus:ring-iosBlue ${b.paid ? 'text-neutral-500' : 'text-white'}"
                     aria-label="Amount for ${escapeHtml(b.name)}"
                   />
                   <button
