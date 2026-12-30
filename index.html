@@ -339,7 +339,7 @@
             <p class="fade-in-slow text-sm text-neutral-500 mt-0.5">My income's outcome</p>
           </div>
           <div class="fade-in-slow flex flex-col justify-start items-end mr-2">
-            <span id="headerBillsTotal" class="text-2xl font-semibold text-white/75 leading-snug pt-0.5 tabular-nums">$0</span>
+            <span id="headerBillsTotal" class="text-2xl font-semibold text-white/75 leading-snug pt-0.5 origin-right scale-110 tabular-nums">$0</span>
           </div>
         </div>
       </header>
@@ -1302,7 +1302,7 @@
 
         document.getElementById('paycheck1Input').value = cf.pay1 || '';
         document.getElementById('paycheck2Input').value = cf.pay2 || '';
-        document.getElementById('headerBillsTotal').textContent = '-$' + fmt(Math.round(cf.monthlyBills));
+        document.getElementById('headerBillsTotal').textContent = '$' + fmt(Math.round(cf.monthlyBills));
         const leftEl = document.getElementById('headerLeftTotal');
         leftEl.textContent = (cf.monthlyLeft >= 0 ? '+$' : '-$') + fmt(Math.abs(Math.round(cf.monthlyLeft)));
         leftEl.className = cf.monthlyLeft >= 0 ? 'origin-left scale-90 text-2xl font-semibold text-white mt-0.5 text-iosGreen/90' : 'origin-left scale-90 text-2xl font-semibold text-white mt-0.5 text-iosRed';
