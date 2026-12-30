@@ -341,9 +341,9 @@
           <div class="summary-pill fade-in-slow text-right bg-transparent rounded-xl pr-1 pt-2.5 pb-0.5">
             <div class="text-[10px] uppercase tracking-wider text-neutral-400 font-medium pb-0.5">Bills / Save</div>
             <div class="text-base font-medium tabular-nums leading-snug pr-0.5">
-              <span id="headerBillsTotal" class="text-white">$0</span>
+              <span id="headerBillsTotal" class="text-white/75">$0</span>
               <span class="text-neutral-600 mx-0.5">/</span>
-              <span id="headerLeftTotal" class="text-iosGreen">$0</span>
+              <span id="headerLeftTotal" class="text-white">$0</span>
             </div>
           </div>
         </div>
@@ -526,7 +526,7 @@
       <header class="page-header">
         <div class="px-1">
           <h1 class="page-title flex items-end font-bold tracking-tight flex items-center gap-2">
-            <span class="text-3xl scale-80 mt-0.5">🪨</span>
+            <span class="text-2xl mt-0.5">🪨</span>
             <span class="fade-in-right">Debt</span>
           </h1>
           <p class="fade-in-slow text-sm text-neutral-500">Installment loans</p>
@@ -1280,7 +1280,7 @@
         document.getElementById('headerBillsTotal').textContent = '$' + fmt(Math.round(cf.monthlyBills));
         const leftEl = document.getElementById('headerLeftTotal');
         leftEl.textContent = (cf.monthlyLeft >= 0 ? '+$' : '-$') + fmt(Math.abs(Math.round(cf.monthlyLeft)));
-        leftEl.className = cf.monthlyLeft >= 0 ? 'fade-in-slow text-iosGreen' : 'fade-in-slow text-iosRed';
+        leftEl.className = cf.monthlyLeft >= 0 ? 'fade-in-slow text-iosGreen/90' : 'fade-in-slow text-iosRed';
 
         const hasBills = state.bills.length > 0;
         document.getElementById('cashflowEmptyState').classList.toggle('hidden', hasBills);
