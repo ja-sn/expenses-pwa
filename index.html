@@ -174,7 +174,7 @@
       flex-direction: column;
       width: 100%;
       box-sizing: border-box;
-      padding: 14px 16px 16px;
+      padding: 14px 16px 18px;
     }
     .half-header-top {
       display: flex;
@@ -397,7 +397,7 @@
               </div>
             </div>
           </div>
-          <div id="firstHalfList" class="divide-y divide-white/5 border-t border-[#2C2C2E]"></div>
+          <div id="firstHalfList" class="divide-y divide-white/5 border-t border-white/10"></div>
         </div>
 
         <!-- SECOND HALF -->
@@ -429,7 +429,7 @@
               </div>
             </div>
           </div>
-          <div id="secondHalfList" class="divide-y divide-white/5 border-t border-[#2C2C2E]"></div>
+          <div id="secondHalfList" class="divide-y divide-white/5 border-t border-white/10"></div>
         </div>
 
         <!-- Editable Bi-Monthly Paycheck Bar -->
@@ -1318,8 +1318,8 @@
 
         badgeEl.textContent = total === 0 ? 'No bills' : (unpaid <= 0 ? '✔︎ All paid' : `$${fmt(Math.round(unpaid))} left`);
         badgeEl.className = total > 0 && unpaid <= 0
-          ? 'remaining-pill bg-iosGreen/15 text-iosGreen mt-1 px-2 py-0.5 -ml-1.5 mb-px rounded-lg scale-90 tabular-nums'
-          : 'remaining-pill bg-white/5 text-white/50 mt-1 px-2 py-0.5 -ml-1.5 mb-px rounded-lg scale-90 tabular-nums';
+          ? 'remaining-pill bg-iosGreen/15 text-iosGreen mt-1.5 px-2 py-0.5 -ml-1.5 mb-px rounded-lg scale-90 tabular-nums'
+          : 'remaining-pill bg-white/5 text-white/50 mt-1.5 px-2 py-0.5 -ml-1.5 mb-px rounded-lg scale-90 tabular-nums';
 
         barEl.style.width = `${pct}%`;
       }
@@ -1334,7 +1334,7 @@
           reorderBtn.textContent = isReordering ? 'Done' : 'Reorder';
           reorderBtn.className = isReordering
             ? 'fade-in text-xs font-semibold text-white bg-iosBlue border border-iosBlue w-18 mt-3 mb-0.5 px-4 py-1.5 rounded-md transition'
-            : 'fade-in text-xs font-medium text-neutral-400 hover:text-neutral-300 bg-transparent hover:bg-neutral-800 border border-neutral-700 w-18 mt-3 mb-0.5 px-2 py-1.5 rounded-md transition';
+            : 'fade-in text-xs font-medium text-neutral-400 hover:text-neutral-300 bg-transparent hover:bg-neutral-800 border border-neutral-700/80 w-18 mt-3 mb-0.5 px-2 py-1.5 rounded-md transition';
         }
 
         if (!items.length) {
