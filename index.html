@@ -193,7 +193,8 @@
     }
     .half-title-group .half-label {
       font-size: 1.2rem;
-      font-weight: 600;
+      font-weight: 400;
+      letter-spacing: 2;
       line-height: 1.2;
       white-space: nowrap;
       color: #ffffff;
@@ -538,11 +539,11 @@
         <div id="debtSummaryCard" class="hidden ios-card p-4 border border-neutral-900/80 grid grid-cols-2 gap-3">
           <div>
             <div class="text-[13px] text-neutral-400 -mt-px">Total Balance</div>
-            <div id="debtTotalBalance" class="origin-left scale-90 text-2xl font-semibold text-white tabular-nums mt-1">$0</div>
+            <div id="debtTotalBalance" class="origin-left scale-90 text-2xl font-medium text-white tabular-nums mt-1">$0</div>
           </div>
           <div class="text-right">
             <div class="text-[13px] text-neutral-400 -mt-px">Monthly Payments</div>
-            <div id="debtTotalMonthly" class="origin-left scale-90 text-2xl font-bold text-iosOrange tabular-nums mt-1">$0</div>
+            <div id="debtTotalMonthly" class="origin-left scale-90 text-2xl font-medium text-iosOrange tabular-nums mt-1">$0</div>
           </div>
         </div>
 
@@ -1317,7 +1318,7 @@
         badgeEl.textContent = total === 0 ? 'No bills' : (unpaid <= 0 ? '✔︎ All paid' : `$${fmt(Math.round(unpaid))} left`);
         badgeEl.className = total > 0 && unpaid <= 0
           ? 'remaining-pill bg-iosGreen/15 text-iosGreen px-2 py-0.5 -ml-1.5 mb-px rounded-lg scale-90 tabular-nums'
-          : 'remaining-pill text-neutral-300 mb-0.5 tabular-nums';
+          : 'remaining-pill text-neutral-400 mb-0.5 tabular-nums';
 
         barEl.style.width = `${pct}%`;
       }
@@ -1418,7 +1419,7 @@
         const endBal = lastRow ? lastRow.endingBalance : state.forecastStartBalance;
         const endEl = document.getElementById('forecastYearEndLabel');
         endEl.textContent = `${endBal >= 0 ? '$' : '-$'}${fmt(Math.abs(Math.round(endBal)))}`;
-        endEl.className = endBal >= 0 ? 'origin-left scale-90 text-2xl font-semibold text-white mt-0.5 tabular-nums' : 'origin-left scale-90 text-2xl font-semibold text-iosRed mt-0.5 tabular-nums';
+        endEl.className = endBal >= 0 ? 'origin-left scale-90 text-2xl font-medium text-white mt-0.5 tabular-nums' : 'origin-left scale-90 text-2xl font-medium text-iosRed mt-0.5 tabular-nums';
 
         const container = document.getElementById('forecastList');
         container.innerHTML = rows.map(r => {
@@ -1434,7 +1435,7 @@
                 <div class="flex items-center gap-1">
                   <span class="font-thin text-xl text-white w-9">${escapeHtml(r.month)}</span>
                   <span class="text-neutral-500 pr-1">|</span>
-                  <span class="text-[15px] tabular-nums ${r.endingBalance >= 0 ? 'text-white' : 'text-iosRed'}">$${fmt(Math.round(r.endingBalance))}</span>
+                  <span class="text-base tabular-nums ${r.endingBalance >= 0 ? 'text-white' : 'text-iosRed'}">$${fmt(Math.round(r.endingBalance))}</span>
                   <span class="text-xs text-neutral-500 pl-0.5 tabular-nums">(${netDelta >= 0 ? '+' : '-'}$${fmt(Math.abs(Math.round(netDelta)))})</span>
                 </div>
                 ${r.note ? `<div class="text-[13px] text-neutral-400 my-1 truncate">${escapeHtml(r.note)}</div>` : ''}
