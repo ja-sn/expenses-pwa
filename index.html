@@ -186,7 +186,7 @@
     .half-title-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       min-width: 0;
       flex: 1 1 auto;
     }
@@ -340,9 +340,9 @@
           </div>
           <div class="summary-pill fade-in-slow text-right bg-transparent rounded-xl pr-1 pt-2.5 pb-0.5">
             <div class="text-[10px] uppercase tracking-wider text-neutral-400 font-medium pb-0.5">Bills / Save</div>
-            <div class="text-lg font-semibold tabular-nums leading-snug pr-0.5">
+            <div class="text-base font-medium tabular-nums leading-snug pr-0.5">
               <span id="headerBillsTotal" class="text-white">$0</span>
-              <span class="text-neutral-600 mx-1">/</span>
+              <span class="text-neutral-600 mx-0.5">/</span>
               <span id="headerLeftTotal" class="text-iosGreen">$0</span>
             </div>
           </div>
@@ -374,6 +374,7 @@
             <div class="half-header-top">
               <button id="toggleFirstHalfBtn" type="button" class="half-title-group flex items-end text-left pb-1 hover:opacity-90 transition">
                 <span class="half-label">First Half</span>
+                <span class="half-label scale-90 opacity-50">/</span>
                 <div id="firstHalfSummary" class="text-sm font-medium tabular-nums"></div>
               </button>
               <div class="half-actions">
@@ -403,8 +404,9 @@
         <div id="secondHalfCard" class="ios-card border border-neutral-900/80 overflow-hidden">
           <div class="half-header">
             <div class="half-header-top">
-              <button id="toggleSecondHalfBtn" type="button" class="half-title-group flex items-end text-left pb-1 hover:opacity-90 transition">
+              <button id="toggleSecondHalfBtn" type="button" class="half-title-group flex items-end text-left pb-1 pr-1 hover:opacity-90 transition">
                 <span class="half-label">Second Half</span>
+                <span class="half-label scale-90 opacity-50">/</span>
                 <div id="secondHalfSummary" class="text-[13px] font-medium tabular-nums"></div>
               </button>
               <div class="half-actions">
@@ -524,10 +526,10 @@
       <header class="page-header">
         <div class="px-1">
           <h1 class="page-title flex items-end font-bold tracking-tight flex items-center gap-2">
-            <span class="text-3xl scale-90 mt-0.5">🪨</span>
+            <span class="text-3xl scale-80 mt-0.5">🪨</span>
             <span class="fade-in-right">Debt</span>
           </h1>
-          <p class="fade-in-slow text-sm text-neutral-500 mt-0.5">Installment loans</p>
+          <p class="fade-in-slow text-sm text-neutral-500">Installment loans</p>
         </div>
         <button id="addDebtHeaderBtn" type="button" class="summary-pill fade-in-slow bg-iosBlue hover:bg-blue-500 text-white text-sm font-semibold px-3.5 py-2 rounded-full transition">
           + Add Debt
@@ -1317,7 +1319,7 @@
         badgeEl.textContent = total === 0 ? 'No bills' : (unpaid <= 0 ? '✔︎ All paid' : `$${fmt(Math.round(unpaid))} left`);
         badgeEl.className = total > 0 && unpaid <= 0
           ? 'remaining-pill bg-iosGreen/15 text-iosGreen mt-1 px-2 py-0.5 -ml-1.5 mb-px rounded-lg scale-90 tabular-nums'
-          : 'remaining-pill text-neutral-500 mt-1 tabular-nums';
+          : 'remaining-pill bg-white/5 text-white/50 mt-1 px-2 py-0.5 -ml-1.5 mb-px rounded-lg scale-90 tabular-nums';
 
         barEl.style.width = `${pct}%`;
       }
