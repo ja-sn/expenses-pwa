@@ -365,24 +365,26 @@
 
       <div class="fade-in-down space-y-5">
 
-        <div class="ios-card flex gap-6 p-4 pr-5 border border-neutral-900/80">
-          <div class="flex flex-col justify-start items-start">
-            <label class="block text-xs text-neutral-400 mb-1">Paycheck 1</label>
-            <div class="flex items-center gap-1">
-              <span class="text-neutral-400 text-sm">$</span>
-              <input id="paycheck1Input" type="number" step="1" placeholder="0" class="w-16 bg-neutral-800 text-white font-medium text-[14px] rounded-xl px-2.5 py-1.5 opacity-60 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-iosBlue tabular-nums" aria-label="Paycheck 1" />
-            </div>
-          </div>
-          <div class="flex flex-col justify-start items-start">
-            <label class="block text-xs text-neutral-400 mb-1">Paycheck 2</label>
-            <div class="flex items-center gap-1">
-              <span class="text-neutral-400 text-sm">$</span>
-              <input id="paycheck2Input" type="number" step="1" placeholder="0" class="w-16 bg-neutral-800 text-white font-medium text-[14px] rounded-xl px-2.5 py-1.5 opacity-60 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-iosBlue tabular-nums" aria-label="Paycheck 2" />
-            </div>
-          </div>
+        <div class="ios-card flex justify-between p-4 pr-5 border border-neutral-900/80">
           <div class="flex flex-col justify-start items-start">
             <label class="block text-xs text-neutral-400 mb-1">Month's Savings</label>
             <span id="headerLeftTotal" class="text-xl font-medium text-white leading-snug tabular-nums">$0</span>
+          </div>
+          <div class="flex items-center gap-3.5">
+            <div class="flex flex-col justify-start items-start">
+              <label class="block text-xs text-neutral-400 mb-1">Paycheck 1</label>
+              <div class="flex items-center gap-1">
+                <span class="text-neutral-400 text-sm">$</span>
+                <input id="paycheck1Input" type="number" step="1" placeholder="0" class="w-16 bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2 text-white text-sm tabular-nums opacity-75 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-iosBlue tabular-nums" aria-label="Paycheck 1" />
+              </div>
+            </div>
+            <div class="flex flex-col justify-start items-start">
+              <label class="block text-xs text-neutral-400 mb-1">Paycheck 2</label>
+              <div class="flex items-center gap-1">
+                <span class="text-neutral-400 text-sm">$</span>
+                <input id="paycheck2Input" type="number" step="1" placeholder="0" class="w-16 bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2 text-white text-sm tabular-nums opacity-75 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-iosBlue tabular-nums" aria-label="Paycheck 2" />
+              </div>
+            </div>
           </div>
         </div>
 
@@ -510,14 +512,14 @@
             <label class="block text-xs text-neutral-400 mb-1">EOY Savings</label>
             <span id="forecastYearEndLabel" class="text-xl font-medium text-white leading-snug tabular-nums">$0</span>
           </div>
-          <div class="flex text-sm space-x-2">
+          <div class="flex text-sm space-x-3.5">
             <div class="w-20">
               <label class="block text-xs text-neutral-400 mb-1 ml-1">Start ($)</label>
-              <input id="forecastStartInput" type="number" step="100" placeholder="0" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2 text-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
+              <input id="forecastStartInput" type="number" step="100" placeholder="0" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2 text-white text-md tabular-nums opacity-75 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-iosBlue" />
             </div>
             <div class="w-20">
               <label class="block text-xs text-neutral-400 mb-1 ml-1">Monthly ($)</label>
-              <input id="forecastDefaultDeltaInput" type="number" step="50" placeholder="0" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2 text-white font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-iosBlue" />
+              <input id="forecastDefaultDeltaInput" type="number" step="50" placeholder="0" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2 text-white text-md tabular-nums opacity-75 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-iosBlue" />
             </div>
           </div>
         </div>
@@ -1298,7 +1300,7 @@
         document.getElementById('headerBillsTotal').textContent = '-$' + fmt(Math.round(cf.monthlyBills));
         const leftEl = document.getElementById('headerLeftTotal');
         leftEl.textContent = (cf.monthlyLeft >= 0 ? '+$' : '-$') + fmt(Math.abs(Math.round(cf.monthlyLeft)));
-        leftEl.className = cf.monthlyLeft >= 0 ? 'text-xl font-medium text-white leading-snug text-iosGreen/90' : 'text-xl font-medium text-white leading-snug text-iosRed';
+        leftEl.className = cf.monthlyLeft >= 0 ? 'origin-left scale-90 text-2xl font-medium text-white mt-0.5 text-iosGreen/90' : 'origin-left scale-90 text-2xl font-medium text-white mt-0.5 text-iosRed';
 
         const hasBills = state.bills.length > 0;
         document.getElementById('cashflowEmptyState').classList.toggle('hidden', hasBills);
