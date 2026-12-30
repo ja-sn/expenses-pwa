@@ -1295,7 +1295,7 @@
 
         document.getElementById('paycheck1Input').value = cf.pay1 || '';
         document.getElementById('paycheck2Input').value = cf.pay2 || '';
-        document.getElementById('headerBillsTotal').textContent = '$' + fmt(Math.round(cf.monthlyBills));
+        document.getElementById('headerBillsTotal').textContent = '-$' + fmt(Math.round(cf.monthlyBills));
         const leftEl = document.getElementById('headerLeftTotal');
         leftEl.textContent = (cf.monthlyLeft >= 0 ? '+$' : '-$') + fmt(Math.abs(Math.round(cf.monthlyLeft)));
         leftEl.className = cf.monthlyLeft >= 0 ? 'text-xl font-medium text-white leading-snug text-iosGreen/90' : 'text-xl font-medium text-white leading-snug text-iosRed';
