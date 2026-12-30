@@ -338,14 +338,6 @@
             </h1>
             <p class="fade-in-slow text-sm text-neutral-500 mt-0.5">My income's outcome</p>
           </div>
-          <div class="summary-pill fade-in-slow text-right bg-transparent rounded-xl pr-1 pt-2.5 pb-0.5">
-            <div class="text-[10px] uppercase tracking-wider text-neutral-400 font-medium pb-0.5">Bills / Save</div>
-            <div class="text-base font-medium tabular-nums leading-snug pr-0.5">
-              <span id="headerBillsTotal" class="text-white/75">$0</span>
-              <span class="text-neutral-600 mx-0.5">/</span>
-              <span id="headerLeftTotal" class="text-white">$0</span>
-            </div>
-          </div>
         </div>
       </header>
 
@@ -368,6 +360,19 @@
       </div>
 
       <div class="fade-in-down space-y-5">
+
+        <div class="ios-card flex gap-4 p-4 pr-5 border border-neutral-900/80">
+          <div class="flex flex-col justify-start items-start">
+            <label class="block text-xs text-neutral-400 mb-1">Bills</label>
+            <span id="headerBillsTotal" class="text-xl font-medium text-white leading-snug tabular-nums">$0</span>
+          </div>
+          <span class="font-thin text-5xl text-white/25 -mt-1">/</span>
+          <div class="flex flex-col justify-start items-start">
+            <label class="block text-xs text-neutral-400 mb-1">Save</label>
+            <span id="headerLeftTotal" class="text-xl font-medium text-white leading-snug tabular-nums">$0</span>
+          </div>
+        </div>
+
         <!-- FIRST HALF -->
         <div id="firstHalfCard" class="ios-card border border-neutral-900/80 overflow-hidden">
           <div class="half-header">
@@ -1280,7 +1285,7 @@
         document.getElementById('headerBillsTotal').textContent = '$' + fmt(Math.round(cf.monthlyBills));
         const leftEl = document.getElementById('headerLeftTotal');
         leftEl.textContent = (cf.monthlyLeft >= 0 ? '+$' : '-$') + fmt(Math.abs(Math.round(cf.monthlyLeft)));
-        leftEl.className = cf.monthlyLeft >= 0 ? 'fade-in-slow text-iosGreen/90' : 'fade-in-slow text-iosRed';
+        leftEl.className = cf.monthlyLeft >= 0 ? 'text-xl font-medium text-white leading-snug text-iosGreen/90' : 'text-xl font-medium text-white leading-snug text-iosRed';
 
         const hasBills = state.bills.length > 0;
         document.getElementById('cashflowEmptyState').classList.toggle('hidden', hasBills);
